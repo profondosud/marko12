@@ -665,3 +665,34 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-3px)}
 .btn.ghost::before{background:var(--red)}
 .btn.ghost:hover{background:#fff}
 @media (max-width:700px){.btn{font-size:1.1rem!important}}
+/* ===== DA DOVE NASCE TUTTO ===== */
+.profile{position:relative}
+.profile .grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.g-main{position:relative;max-width:470px;justify-self:center;width:100%}
+.g-main figure{margin:0;transform:rotate(-2deg)}
+.g-main img{width:100%;height:auto!important;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%!important;filter:contrast(1.04)!important}
+.g-main .g-cap{position:absolute;right:-8%;bottom:6%;left:auto;z-index:4}
+.profile .side{position:absolute;margin:0;z-index:0;width:clamp(170px,15vw,270px);pointer-events:none}
+.profile .side img{width:100%;height:auto;aspect-ratio:auto;object-fit:initial;filter:contrast(1.08) brightness(.95)}
+.profile .s-left{left:-1.5vw;top:10%;transform:rotate(-7deg)}
+.profile .s-right{right:-1.5vw;bottom:8%;transform:rotate(6deg)}
+.profile .wrap{position:relative;z-index:1}
+@media (max-width:1250px){.profile .side{width:clamp(120px,12vw,170px);opacity:.75}}
+@media (max-width:800px){
+  .profile .side{width:34vw;opacity:1}
+  .profile .s-left{left:-6vw;top:12px}
+  .profile .s-right{right:-6vw;top:42px;bottom:auto}
+  .profile .wrap{padding-top:clamp(170px,44vw,230px)}
+  .g-main{max-width:340px}
+  .g-main .g-cap{right:0;bottom:-10px}
+}
+.profile .s-left img{aspect-ratio:500/477!important}
+.profile .s-right img{aspect-ratio:500/666!important}
+@media (max-width:800px){.profile .grid{grid-template-columns:1fr}.g-main{justify-self:center}}
+/* 2026: foto quadrata, meno taglio */
+@media (min-width:861px){.s-media:has(img[src*="c-2026-piega"]){aspect-ratio:1.45}}
+.s-media img[src*="c-2026-piega"]{object-position:50% 45%!important}
+.s-side img[src*="c-2026-pit"]{object-position:72% 40%!important}
+.profile .side img{position:static!important;display:block}
+.profile .s-right{top:38%;bottom:auto}
+@media (max-width:800px){.profile .s-right{top:42px}}
