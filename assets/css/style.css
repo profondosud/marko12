@@ -380,3 +380,11 @@ footer{background:rgba(0,0,0,.75)}
   .s-body,.early{grid-template-columns:1fr}
 }
 .s-media.single:has(.s-ph){aspect-ratio:4}
+/* Gagliano: foto del quartiere */
+.g-photos{position:relative;min-height:clamp(420px,46vw,620px)}
+.g-photos figure{position:absolute;margin:0}
+.g-photos img{width:100%;height:auto;filter:grayscale(1) contrast(1.15) brightness(.92)!important}
+.g-photos .g1{left:0;top:0;width:72%;transform:rotate(-3deg);z-index:1}
+.g-photos .g2{right:0;bottom:0;width:50%;transform:rotate(3.5deg);z-index:2}
+.g-cap{position:absolute;left:4%;bottom:2%;z-index:3;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--bone);text-shadow:0 3px 14px rgba(0,0,0,.9);transform:rotate(-4deg)}
+@media (max-width:800px){.g-photos{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.g-photos figure{position:relative;width:auto!important}.g-photos .g2{margin-top:40px}.g-cap{left:0;bottom:-6px}}
