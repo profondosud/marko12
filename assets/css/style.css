@@ -173,7 +173,7 @@ section{position:relative;padding:clamp(80px,12vw,150px) 0}
 /* ===== TIMELINE ===== */
 .chapters{margin-top:70px;display:grid;gap:clamp(70px,10vw,130px)}
 .ch{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,70px);align-items:center}
-.ch:nth-child(even) .ch-txt{order:2}
+.ch:nth-of-type(even) .ch-txt{order:2}
 .ch .years{white-space:nowrap;font:900 clamp(4rem,10vw,8.6rem)/.8 var(--cond);font-style:italic;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.8)}
 .ch .years b{color:var(--red);-webkit-text-stroke:0}
 .ch h3{font:900 clamp(2rem,4vw,3rem)/.95 var(--cond);font-style:italic;text-transform:uppercase;margin-top:16px}
@@ -192,7 +192,7 @@ section{position:relative;padding:clamp(80px,12vw,150px) 0}
 .shots .h{grid-column:span 3;grid-row:span 3}
 .shots figcaption{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.7);font:700 .66rem var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;color:#ddd}
 .ph{display:grid;place-items:center;text-align:center;padding:14px;border:1px dashed rgba(238,34,54,.7);background:repeating-linear-gradient(-45deg,#111 0 12px,#141416 12px 24px);color:#f2b4ba;font:700 .74rem/1.4 var(--sans);letter-spacing:.06em}
-@media (max-width:860px){.ch{grid-template-columns:1fr}.ch:nth-child(even) .ch-txt{order:0}}
+@media (max-width:860px){.ch{grid-template-columns:1fr}.ch:nth-of-type(even) .ch-txt{order:0}}
 
 /* ===== 2027 ===== */
 .p27{overflow:hidden;padding:0}
