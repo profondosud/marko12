@@ -8,23 +8,29 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
-  /* ---------- Intro: short, skippable, once per session ---------- */
-  const intro = $('#intro');
-  let seen = false;
-  try { seen = sessionStorage.getItem('m12-intro') === '1'; } catch (e) {}
+  /* ---------- Intro: South-Side Hustler che si scrive; riparte cliccando il logo ---------- */
+  const tpl = $('#intro').outerHTML;
+  let introTimer = null;
   const endIntro = () => {
-    if (intro.classList.contains('out')) return;
+    const intro = $('#intro');
+    if (!intro || intro.classList.contains('out')) return;
+    clearTimeout(introTimer);
     intro.classList.add('out');
     document.body.classList.remove('lock');
     try { sessionStorage.setItem('m12-intro', '1'); } catch (e) {}
   };
-  if (seen || reduce) { intro.classList.add('out'); }
-  else {
+  const playIntro = () => {
+    const fresh = document.createRange().createContextualFragment(tpl).firstElementChild;
+    $('#intro').replaceWith(fresh);           /* new node = animations restart */
     document.body.classList.add('lock');
-    setTimeout(endIntro, 3600);
-    $('#skipIntro').addEventListener('click', endIntro);
-    addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(); }, { once: true });
-  }
+    fresh.querySelector('#skipIntro').addEventListener('click', endIntro);
+    clearTimeout(introTimer); introTimer = setTimeout(endIntro, 3600);
+  };
+  addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(); });
+  let seen = false;
+  try { seen = sessionStorage.getItem('m12-intro') === '1'; } catch (e) {}
+  if (seen || reduce) $('#intro').classList.add('out'); else playIntro();
+  window.M12Intro = { play: playIntro };
 
   /* ---------- Nav ---------- */
   const nav = $('#nav'), burger = $('#burger'), menu = $('#menu');
@@ -37,7 +43,7 @@
   };
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  $('.logo').addEventListener('click', () => setMenu(false));
+  $('.logo').addEventListener('click', e => { e.preventDefault(); setMenu(false); scrollTo({ top: 0 }); if (!reduce) playIntro(); });
 
   const links = $$('#menu ul a');
   const spy = new IntersectionObserver(es => es.forEach(e => {

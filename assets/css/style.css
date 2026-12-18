@@ -292,3 +292,16 @@ section,.palmares{background:transparent}
 .gallery .grid-g button{border:5px solid var(--bone)}
 footer{background:rgba(0,0,0,.75)}
 .interlude{background:radial-gradient(ellipse at 50% 50%,rgba(238,34,54,.16),rgba(0,0,0,.4) 70%)}
+
+/* ===== FOTO ROVINATE: carta accartocciata, bordi consumati ===== */
+.tape,.tapes figure,.grid-g button{position:relative}
+.tapes figure{border:0;box-shadow:none;background:none;filter:drop-shadow(0 14px 24px rgba(0,0,0,.65))}
+.tape img,.tapes figure img,.grid-g button img{border:7px solid #e6dcc8;clip-path:polygon(0 1%,4% 0,18% 1.2%,33% .2%,52% 1%,70% 0,86% .8%,100% 0,99.4% 14%,100% 32%,99.2% 55%,100% 78%,99.5% 100%,80% 99.2%,62% 100%,41% 99%,22% 100%,3% 99.3%,0 100%,.7% 80%,0 61%,.8% 40%,0 22%);filter:contrast(1.08) saturate(.82) sepia(.14)}
+.grid-g button{border:0;background:none}
+.tape::after,.tapes figure::after,.grid-g button::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:url(../img/crumple.webp) center/cover;mix-blend-mode:overlay;opacity:.5;clip-path:polygon(0 1%,4% 0,18% 1.2%,33% .2%,52% 1%,70% 0,86% .8%,100% 0,99.4% 14%,100% 32%,99.2% 55%,100% 78%,99.5% 100%,80% 99.2%,62% 100%,41% 99%,22% 100%,3% 99.3%,0 100%,.7% 80%,0 61%,.8% 40%,0 22%);
+  box-shadow:inset 0 0 38px rgba(60,40,20,.6),inset 0 0 8px rgba(0,0,0,.7)}
+.grid-g button::after{bottom:10px}
+.profile figure.tape::after{display:block;content:"";right:0;bottom:0;font:inherit;-webkit-text-stroke:0}
+.tapes figure:nth-child(3n){transform:rotate(-2.6deg)}
+.tape::before,.tapes figure::before{z-index:3}
