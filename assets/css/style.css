@@ -736,3 +736,6 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-3px)}
 .s-head .s-champ{margin:0;align-self:end;width:clamp(160px,15vw,230px)}
 @media (max-width:860px){.s-head:has(.s-champ){grid-template-columns:1fr}.s-head .s-champ{width:170px;margin-top:10px}}
 @media (max-width:800px){.g-main figure.g-photo::before{transform:translate(8px,8px)}.g-main{width:calc(100% - 10px)}}
+/* 2026: la foto in piega è quadrata, le diamo più spazio per non tagliarla */
+@media (min-width:861px){.s-media:has(img[src*="c-2026-piega"]){--a:70%;--b:64%;aspect-ratio:1.5}}
+.s-media img[src*="c-2026-piega"]{object-position:40% 50%!important}
