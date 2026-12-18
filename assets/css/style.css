@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
   clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .8s var(--ease),visibility 0s .8s}
 .intro::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(6,6,6,.55),rgba(6,6,6,.92) 70%)}
 .intro.out{clip-path:polygon(0 0,0 0,-20% 100%,-20% 100%);visibility:hidden}
-.ss-wrap{position:relative;width:min(84vw,780px)}
+.ss-wrap{position:relative;width:min(90vw,1040px)}
 .ss-svg{display:block;width:100%;height:auto;overflow:visible}
 .ss-svg path{fill:transparent;stroke:var(--bone);stroke-width:.45;stroke-dasharray:1;stroke-dashoffset:1;
   animation:write 1.5s calc(var(--t) * 1.2s + .15s) cubic-bezier(.45,0,.2,1) forwards,ink .6s 2.2s ease forwards}
