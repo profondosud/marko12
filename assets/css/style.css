@@ -429,3 +429,6 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-3px)}
 @media (max-width:900px){.social-wrap{grid-template-columns:1fr}.phone{width:min(78%,300px);order:2}.why{grid-template-columns:1fr}}
 @media (max-width:520px){.reach{grid-template-columns:1fr}.rcard.big{grid-column:auto}}
 .hero .claim{font:400 clamp(1.6rem,3vw,2.6rem)/1.1 var(--street);color:var(--bone);max-width:none;margin-top:6px;text-shadow:0 3px 18px rgba(0,0,0,.8)}
+.s-media.extra{margin-top:12px;aspect-ratio:2.2}
+.s-media.extra .s-full img{object-position:center 60%}
+@media (max-width:860px){.s-media.extra{margin-top:8px}.s-media.extra .s-full{aspect-ratio:1}}
