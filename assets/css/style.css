@@ -451,3 +451,6 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-3px)}
  .s-trio figure,.season.flip .s-trio figure{clip-path:none!important;margin:0!important;aspect-ratio:1;grid-row:auto!important;grid-column:auto!important}
  .s-trio .t-a,.season.flip .s-trio .t-a{grid-column:1/span 2!important;aspect-ratio:4/3}}
 .s-media img[src*="c-r3-piega"]{object-position:center 78%!important}
+.ph-screen.shot{padding:0}
+.ph-screen.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone.rv:has(.shot)::before{display:none}
