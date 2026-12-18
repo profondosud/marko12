@@ -21,7 +21,7 @@
   if (seen || reduce) { intro.classList.add('out'); }
   else {
     document.body.classList.add('lock');
-    setTimeout(endIntro, 2300);
+    setTimeout(endIntro, 3600);
     $('#skipIntro').addEventListener('click', endIntro);
     addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(); }, { once: true });
   }

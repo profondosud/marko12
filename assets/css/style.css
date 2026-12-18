@@ -36,30 +36,23 @@ button{font:inherit;color:inherit}
 .skip-link{position:absolute;left:-999px;top:8px;background:var(--red);padding:10px 14px;z-index:300}
 .skip-link:focus{left:8px}
 
-/* ===== INTRO ===== */
-.intro{position:fixed;inset:0;z-index:200;background:#050505;display:grid;place-items:center;overflow:hidden;
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .75s var(--ease),visibility 0s .75s}
+/* ===== INTRO: South-Side Hustler si scrive ===== */
+.intro{position:fixed;inset:0;z-index:200;background:#060606 url(../img/bricks.webp) center/cover;display:grid;place-items:center;align-content:center;gap:4vh;overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .8s var(--ease),visibility 0s .8s}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(6,6,6,.55),rgba(6,6,6,.92) 70%)}
 .intro.out{clip-path:polygon(0 0,0 0,-20% 100%,-20% 100%);visibility:hidden}
-.intro .streaks{position:absolute;inset:0;pointer-events:none}
-.intro .streaks i{position:absolute;left:-40%;height:2px;width:40%;background:linear-gradient(90deg,transparent,var(--red));opacity:0;animation:streak .9s var(--ease) forwards}
-.intro .streaks i:nth-child(1){top:28%;animation-delay:.1s}
-.intro .streaks i:nth-child(2){top:44%;height:4px;animation-delay:.2s}
-.intro .streaks i:nth-child(3){top:61%;animation-delay:.05s}
-.intro .streaks i:nth-child(4){top:73%;height:3px;animation-delay:.3s}
-.intro .streaks i:nth-child(5){top:15%;animation-delay:.35s}
-@keyframes streak{0%{opacity:0;transform:translateX(0)}20%{opacity:1}100%{opacity:0;transform:translateX(360%)}}
-.intro .stage{position:relative;width:min(64vw,520px);margin-top:-12vh}
-.intro .n12{width:100%;opacity:0;transform:scale(2.6) skewX(-8deg);filter:blur(10px);animation:slam .7s .35s var(--ease) forwards}
-.intro .mk{position:absolute;left:6%;width:88%;bottom:-6%;opacity:0;clip-path:inset(0 100% 0 0);animation:scratch .5s 1.05s var(--ease) forwards}
-@keyframes slam{60%{opacity:1;filter:blur(0)}to{opacity:1;transform:none;filter:none}}
-@keyframes scratch{to{opacity:1;clip-path:inset(0 0 0 0)}}
-.intro .flash{position:absolute;inset:0;background:var(--red);opacity:0;mix-blend-mode:screen;animation:flash .35s .95s ease-out forwards}
-@keyframes flash{30%{opacity:.35}to{opacity:0}}
-.intro .ss{position:absolute;left:50%;top:62%;width:min(62vw,440px);transform:translate(-50%,12px);opacity:0;animation:ssin .55s 1.45s var(--ease) forwards}
-@keyframes ssin{to{opacity:1;transform:translate(-50%,0)}}
-.intro .tag{position:absolute;bottom:6vh;left:0;right:0;text-align:center;font:700 .78rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fade .5s 1.7s forwards}
-@keyframes fade{to{opacity:1}}
-.intro .skip{position:absolute;top:16px;right:16px;background:none;border:1px solid #333;color:#bbb;font:600 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;min-height:44px;cursor:pointer}
+.ss-wrap{position:relative;width:min(84vw,780px)}
+.ss-svg{display:block;width:100%;height:auto;overflow:visible}
+.ss-svg path{fill:transparent;stroke:var(--bone);stroke-width:.45;stroke-dasharray:1;stroke-dashoffset:1;
+  animation:write 1.5s calc(var(--t) * 1.2s + .15s) cubic-bezier(.45,0,.2,1) forwards,ink .6s 2.2s ease forwards}
+.ss-svg path.w{animation-name:write,inkw}
+@keyframes write{to{stroke-dashoffset:0}}
+@keyframes ink{to{fill:var(--bone);stroke-opacity:0}}
+@keyframes inkw{to{fill:#0a0a0a;stroke-opacity:0}}
+.intro .i12{position:relative;width:min(26vw,150px);opacity:0;transform:translateY(10px);animation:rise .5s 2.6s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.intro .tag{position:relative;text-align:center;font:700 .74rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .5s 2.8s forwards}
+.intro .skip{position:absolute;top:16px;right:16px;background:none;border:1px solid #333;color:#bbb;font:600 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;min-height:44px;cursor:pointer;z-index:2}
 .intro .skip:hover{border-color:var(--red);color:#fff}
 
 /* ===== NAV ===== */
@@ -281,3 +274,21 @@ body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;op
 .interlude cite{display:block;margin-top:18px;font:700 normal .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .street.ft{font-size:1.15rem;color:var(--bone)}
 @media (max-width:860px){.tapes figure:nth-child(n){transform:none}.tape{transform:none}}
+
+/* ===== MURO: mattoni neri, intonaco rotto ===== */
+body{background:#070707}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(7,7,7,.74),rgba(7,7,7,.82)),url(../img/bricks.webp) center/cover #070707}
+section,.palmares{background:transparent}
+.palmares .bgimg{display:none}
+.palmares{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35))}
+.win{background:rgba(6,6,6,.78);border:1px solid rgba(238,231,218,.14);backdrop-filter:blur(2px)}
+.facts div{background:rgba(6,6,6,.7)}
+.facts{background:rgba(238,231,218,.14)}
+.kicker{color:var(--red);text-shadow:0 0 1px rgba(238,34,54,.6)}
+.kicker::before{height:3px;border-radius:2px;width:34px;background:var(--red);box-shadow:0 0 6px rgba(238,34,54,.5)}
+.h2 .o{-webkit-text-stroke:1.5px var(--bone)}
+.contact{background:linear-gradient(rgba(238,34,54,.88),rgba(190,18,34,.9)),url(../img/bricks.webp) center/cover}
+.contact .num{opacity:.18}
+.gallery .grid-g button{border:5px solid var(--bone)}
+footer{background:rgba(0,0,0,.75)}
+.interlude{background:radial-gradient(ellipse at 50% 50%,rgba(238,34,54,.16),rgba(0,0,0,.4) 70%)}
