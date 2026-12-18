@@ -432,3 +432,22 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-3px)}
 .s-media.extra{margin-top:12px;aspect-ratio:2.2}
 .s-media.extra .s-full img{object-position:center 60%}
 @media (max-width:860px){.s-media.extra{margin-top:8px}.s-media.extra .s-full{aspect-ratio:1}}
+/* tre foto: una grande + due impilate */
+.s-trio{position:relative;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:1.75}
+.s-trio figure{position:relative;margin:0;overflow:hidden;background:#0d0d0d}
+.s-trio figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.85)}
+.s-trio .t-a{grid-row:span 2;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.s-trio .t-b{margin-left:-6%;clip-path:polygon(6% 0,100% 0,100% 100%,2.6% 100%)}
+.s-trio .t-c{margin-left:-6%;clip-path:polygon(2.6% 0,100% 0,100% 100%,0 100%)}
+.s-trio .t-b img{object-position:center 25%}.s-trio .t-c img{object-position:center 60%}
+.s-trio::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(../img/crumple.webp) center/cover;mix-blend-mode:overlay;opacity:.35}
+.season.flip .s-trio{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.season.flip .s-trio .t-a{grid-column:2;grid-row:1/span 2;clip-path:polygon(6% 0,100% 0,100% 100%,0 100%)}
+.season.flip .s-trio .t-b,.season.flip .s-trio .t-c{grid-column:1;margin:0 -6% 0 0}
+.season.flip .s-trio .t-b{grid-row:1;clip-path:polygon(0 0,100% 0,97.4% 100%,0 100%)}
+.season.flip .s-trio .t-c{grid-row:2;clip-path:polygon(0 0,97.4% 0,94% 100%,0 100%)}
+.s-trio .rv{transform:none}
+@media (max-width:860px){.s-trio,.season.flip .s-trio{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto}
+ .s-trio figure,.season.flip .s-trio figure{clip-path:none!important;margin:0!important;aspect-ratio:1;grid-row:auto!important;grid-column:auto!important}
+ .s-trio .t-a,.season.flip .s-trio .t-a{grid-column:1/span 2!important;aspect-ratio:4/3}}
+.s-media img[src*="c-r3-piega"]{object-position:center 78%!important}
