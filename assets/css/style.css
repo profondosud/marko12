@@ -613,3 +613,9 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-3px)}
 .pl.soc::after{display:none}
 .pl.soc b{color:var(--red);font-size:1.2rem}.pl.soc strong{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1;margin:8px 0;color:var(--bone)}.pl.soc small{color:var(--muted)}
 @media (max-width:860px){.champ{grid-template-columns:1fr 1fr}.places{grid-template-columns:1fr 1fr;grid-template-rows:auto}.pl{aspect-ratio:1}.pl.tuta{grid-row:auto;grid-column:span 2;aspect-ratio:4/5}}
+/* schermi grandi: nav e hero allineati ai bordi dello schermo */
+@media (min-width:1400px){
+  .nav .wrap,.hero-in.wrap{max-width:none;padding-left:5vw;padding-right:5vw}
+  .hero h1 img{width:clamp(420px,32vw,720px)}
+  .hero picture img{object-position:35% 45%}
+}
