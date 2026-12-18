@@ -1,0 +1,183 @@
+(() => {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ---------- Intro: short, skippable, once per session ---------- */
+  const intro = $('#intro');
+  let seen = false;
+  try { seen = sessionStorage.getItem('m12-intro') === '1'; } catch (e) {}
+  const endIntro = () => {
+    if (intro.classList.contains('out')) return;
+    intro.classList.add('out');
+    document.body.classList.remove('lock');
+    try { sessionStorage.setItem('m12-intro', '1'); } catch (e) {}
+  };
+  if (seen || reduce) { intro.classList.add('out'); }
+  else {
+    document.body.classList.add('lock');
+    setTimeout(endIntro, 2300);
+    $('#skipIntro').addEventListener('click', endIntro);
+    addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(); }, { once: true });
+  }
+
+  /* ---------- Nav ---------- */
+  const nav = $('#nav'), burger = $('#burger'), menu = $('#menu');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const setMenu = open => {
+    burger.setAttribute('aria-expanded', open);
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('lock', open);
+  };
+  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  $('.logo').addEventListener('click', () => setMenu(false));
+
+  const links = $$('#menu ul a');
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('section[id]').forEach(s => spy.observe(s));
+
+  /* ---------- Reveal ---------- */
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach(el => io.observe(el));
+  } else $$('.rv').forEach(el => el.classList.add('in'));
+
+  /* ---------- Gallery filters + lightbox ---------- */
+  const items = $$('#grid button');
+  $$('.filters button').forEach(b => b.addEventListener('click', () => {
+    $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    items.forEach(i => { i.hidden = !(b.dataset.f === 'all' || i.dataset.cat === b.dataset.f); });
+  }));
+  const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+  let idx = 0, last = null;
+  const visible = () => items.filter(i => !i.hidden);
+  const show = i => {
+    const list = visible(); idx = (i + list.length) % list.length;
+    const it = list[idx], alt = $('img', it).alt;
+    lbImg.src = it.dataset.full; lbImg.alt = alt; lbCap.textContent = alt + ' · ' + (idx + 1) + '/' + list.length;
+  };
+  const open = it => { last = it; show(visible().indexOf(it)); lb.classList.add('open'); document.body.classList.add('lock'); $('#lbX').focus(); };
+  const close = () => { lb.classList.remove('open'); document.body.classList.remove('lock'); lbImg.removeAttribute('src'); last && last.focus(); };
+  items.forEach(it => it.addEventListener('click', () => open(it)));
+  $('#lbX').addEventListener('click', close);
+  $('#lbP').addEventListener('click', () => show(idx - 1));
+  $('#lbN').addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+    else if (e.key === 'Tab') { /* keep focus inside */
+      const f = $$('button', lb); const i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  let x0 = null;
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+  });
+
+  /* ---------- i18n (IT default, EN, ES) ---------- */
+  const T = {
+    en: {
+      skip: 'Skip to content', skipIntro: 'Skip intro',
+      nProfile: 'Profile', nWins: 'Results', nCareer: 'Career', n2027: '2027', nGallery: 'Gallery', nContact: 'Contact',
+      heroEyebrow: 'Motorcycle racer · <b>Road racing</b> &amp; <b>Flat Track</b>',
+      heroClaim: 'Racing since I was 7. Tarmac and dirt, from Italy to the world.',
+      ctaCareer: 'Career', ctaContact: 'Contact',
+      kProfile: 'Profile', hProfile1: 'From Catanzaro', hProfile2: 'to Valencia',
+      profileLead: 'Born in 2006, racing since 2013. Minibikes, road racing and Flat Track: international experience on tarmac and dirt. Now living and training in Valencia, Spain.',
+      quote: '“It’s a passion I was born with. I waited tables at night and worked as a mechanic in the morning just to race.”',
+      f1: 'years old, first race', f2: 'race number', f3: 'years old, world debut',
+      kWins: 'Results', hWins1: 'The numbers', hWins2: 'that matter', yrs: 'yrs',
+      w1t: 'World Championship debut', w1p: 'FIM Flat Track World Championship in Boves.',
+      w2t: 'Selected by Yamaha', w2p: 'Campus at Valentino Rossi’s Ranch: fastest rider and best in the physical test.',
+      w3t: 'Pirelli Cup 600 SC3 Champion', w3p: 'Title sealed with two races to spare.',
+      w4t: 'Alpe Adria European Champion', w4p: 'In a season marked by injuries.',
+      w5t: 'Yamaha R3 Cup, Mugello', w5p: 'Pole, win in the first race and category record.',
+      w6t: 'Aprilia RS 660 Trophy', w6p: 'Podium and fastest lap at Mugello. Michelin tester at Vallelunga.',
+      kCareer: 'Career', hCareer1: 'From minibikes', hCareer2: 'to the world stage',
+      c1t: 'Minibike beginnings', c1a: '<em>2013</em> · First race, aged 7', c1b: '<em>2014</em> · Three wins in SSBK Junior ASI Minimoto',
+      c1c: '<em>2015</em> · SSBK Junior ASI Champion, scholarship at Lorenz School, Como', c1d: '<em>2016</em> · 3rd TT Racing Junior B Trophy, 5th Coppa Italia in Rieti',
+      c2t: 'Ohvale and first big stages', c2a: '<em>2017</em> · Southern Italy ASI selection win, CIV debut at Vallelunga in the Top 5, 4th SIC Day',
+      c2b: '<em>2018</em> · SIC Day win, Top 10 Ohvale European Trophy, 5th CIV Junior Ohvale 160 cc', c2c: '<em>2019</em> · 4th 12 Inch Italia Cup MiniGP Under',
+      c3t: 'Big bikes: Yamaha R3 Cup', c3a: '<em>2020</em> · Yamaha R3 Cup debut', c3b: '<em>2021</em> · Pole, first-race win and category record at Mugello',
+      c4t: 'The Ranch and the Flat Track World Championship', c4a: 'Selected by Yamaha for the <em>bLU cRU</em> campus at Valentino Rossi’s Ranch',
+      c4b: '<em>FIM Flat Track World Championship</em> debut in Boves, aged 16', c4c: 'Italian Flat Track Cup and Championship',
+      c5t: 'Two titles', c5a: '<em>2023</em> · Pirelli Cup 600 SC3 Champion with two races to spare', c5b: '<em>2024</em> · Alpe Adria European Champion, in a season marked by injuries',
+      c6t: 'Aprilia RS 660', c6a: '3rd place and fastest lap at <em>Mugello</em> in the Aprilia RS 660 Trophy', c6b: 'Selected by <em>Michelin</em> as a tester at Vallelunga', c6c: 'Win at Vallelunga as a Coppa Italia wildcard',
+      k2027: '2027 Project', h2027a: 'Back to', h2027b: 'Flat Track',
+      lead2027: '2027 starts again on dirt. Marco is preparing in Spain, training on tracks such as Rocco’s and Alcarràs.',
+      g1: 'Target: Italian Flat Track Championship', g2: 'One or more World Championship wildcards', g3: 'Evaluating other national and European championships',
+      note2027: 'Programme being defined: team, calendar and partners are not yet confirmed.', cta2027: 'Back the project',
+      kGallery: 'Gallery', hGallery1: 'On track', hGallery2: 'and off', fAll: 'All', fSpeed: 'Road racing',
+      kContact: 'Partnership & contact', hContact1: 'Race 2027', hContact2: 'with number 12',
+      leadContact: 'Brands, teams and media: get in touch to be part of the 2027 Flat Track project.',
+      credits: 'Photos: rider’s archive, photographer credits where shown.'
+    },
+    es: {
+      skip: 'Ir al contenido', skipIntro: 'Saltar intro',
+      nProfile: 'Perfil', nWins: 'Palmarés', nCareer: 'Trayectoria', n2027: '2027', nGallery: 'Galería', nContact: 'Contacto',
+      heroEyebrow: 'Piloto de motociclismo · <b>Velocidad</b> &amp; <b>Flat Track</b>',
+      heroClaim: 'Compitiendo desde los 7 años. Asfalto y tierra, de Italia al mundo.',
+      ctaCareer: 'Trayectoria', ctaContact: 'Contacto',
+      kProfile: 'Perfil', hProfile1: 'De Catanzaro', hProfile2: 'a Valencia',
+      profileLead: 'Nacido en 2006, compite desde 2013. Minimotos, velocidad y Flat Track: experiencia internacional en asfalto y tierra. Hoy vive y entrena en Valencia.',
+      quote: '“Para mí es una pasión innata. Por la noche era camarero y por la mañana mecánico, con tal de poder correr.”',
+      f1: 'años, primera carrera', f2: 'dorsal', f3: 'años, debut mundial',
+      kWins: 'Palmarés', hWins1: 'Los números', hWins2: 'que cuentan', yrs: 'años',
+      w1t: 'Debut mundial', w1p: 'FIM Flat Track World Championship en Boves.',
+      w2t: 'Seleccionado por Yamaha', w2p: 'Campus en el Ranch de Valentino Rossi: el más rápido y el mejor en la prueba física.',
+      w3t: 'Campeón Pirelli Cup 600 SC3', w3p: 'Título logrado a falta de dos carreras.',
+      w4t: 'Campeón europeo Alpe Adria', w4p: 'En una temporada marcada por las lesiones.',
+      w5t: 'Yamaha R3 Cup, Mugello', w5p: 'Pole, victoria en la primera carrera y récord de la categoría.',
+      w6t: 'Trofeo Aprilia RS 660', w6p: 'Podio y vuelta rápida en Mugello. Probador Michelin en Vallelunga.',
+      kCareer: 'Trayectoria', hCareer1: 'De las minimotos', hCareer2: 'al mundial',
+      c1t: 'Los inicios en minimoto', c1a: '<em>2013</em> · Primera carrera, con 7 años', c1b: '<em>2014</em> · Tres victorias SSBK Junior ASI Minimoto',
+      c1c: '<em>2015</em> · Campeón SSBK Junior ASI, beca en la Lorenz School de Como', c1d: '<em>2016</em> · 3.º Trofeo TT Racing Junior B, 5.º Coppa Italia en Rieti',
+      c2t: 'Ohvale y primeros grandes escenarios', c2a: '<em>2017</em> · Victoria selectiva Sur de Italia ASI, debut CIV en Vallelunga en el Top 5, 4.º SIC Day',
+      c2b: '<em>2018</em> · Victoria en el SIC Day, Top 10 Trofeo Europeo Ohvale, 5.º CIV Junior Ohvale 160 cc', c2c: '<em>2019</em> · 4.º Campeonato 12 Pulgadas Italia Cup MiniGP Under',
+      c3t: 'Ruedas altas: Yamaha R3 Cup', c3a: '<em>2020</em> · Debut en la Yamaha R3 Cup', c3b: '<em>2021</em> · Pole, victoria en la primera carrera y récord de categoría en Mugello',
+      c4t: 'El Ranch y el Mundial de Flat Track', c4a: 'Seleccionado por Yamaha para el campus <em>bLU cRU</em> en el Ranch de Valentino Rossi',
+      c4b: 'Debut en el <em>FIM Flat Track World Championship</em> en Boves, con 16 años', c4c: 'Coppa Italia y Campeonato Italiano de Flat Track',
+      c5t: 'Dos títulos', c5a: '<em>2023</em> · Campeón Pirelli Cup 600 SC3 a falta de dos carreras', c5b: '<em>2024</em> · Campeón europeo Alpe Adria, en una temporada marcada por las lesiones',
+      c6t: 'Aprilia RS 660', c6a: '3.º y vuelta rápida en <em>Mugello</em> en el Trofeo Aprilia RS 660', c6b: 'Seleccionado por <em>Michelin</em> como probador en Vallelunga', c6c: 'Victoria en Vallelunga como wildcard en la Coppa Italia',
+      k2027: 'Proyecto 2027', h2027a: 'Vuelta al', h2027b: 'Flat Track',
+      lead2027: 'El 2027 vuelve a la tierra. Marco se prepara en España, entrenando también en pistas como Rocco’s y Alcarràs.',
+      g1: 'Objetivo: Campeonato Italiano de Flat Track', g2: 'Una o más wildcards en el Mundial', g3: 'Valoración de otros campeonatos nacionales y europeos',
+      note2027: 'Programa en definición: equipo, calendario y patrocinadores aún no confirmados.', cta2027: 'Apoya el proyecto',
+      kGallery: 'Galería', hGallery1: 'En pista', hGallery2: 'y fuera', fAll: 'Todas', fSpeed: 'Velocidad',
+      kContact: 'Patrocinio y contacto', hContact1: 'Corre el 2027', hContact2: 'con el 12',
+      leadContact: 'Empresas, equipos y medios: escríbeme para colaborar en el proyecto Flat Track 2027.',
+      credits: 'Fotos: archivo del piloto, créditos de los fotógrafos donde se indican.'
+    }
+  };
+  const nodes = $$('[data-i18n]');
+  nodes.forEach(n => { n.dataset.it = n.innerHTML; });
+  const setLang = l => {
+    if (!T[l] && l !== 'it') l = 'it';
+    nodes.forEach(n => { const v = l === 'it' ? n.dataset.it : T[l][n.dataset.i18n]; if (v) n.innerHTML = v; });
+    document.documentElement.lang = l;
+    $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    store.set('m12-lang', l);
+  };
+  $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  const saved = store.get('m12-lang');
+  if (saved && saved !== 'it') setLang(saved);
+
+  $('#yr').textContent = new Date().getFullYear();
+})();
