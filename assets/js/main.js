@@ -59,44 +59,6 @@
     $$('.rv').forEach(el => io.observe(el));
   } else $$('.rv').forEach(el => el.classList.add('in'));
 
-  /* ---------- Gallery filters + lightbox ---------- */
-  const items = $$('#grid button');
-  $$('.filters button').forEach(b => b.addEventListener('click', () => {
-    $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    items.forEach(i => { i.hidden = !(b.dataset.f === 'all' || i.dataset.cat === b.dataset.f); });
-  }));
-  const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
-  let idx = 0, last = null;
-  const visible = () => items.filter(i => !i.hidden);
-  const show = i => {
-    const list = visible(); idx = (i + list.length) % list.length;
-    const it = list[idx], alt = $('img', it).alt;
-    lbImg.src = it.dataset.full; lbImg.alt = alt; lbCap.textContent = alt + ' · ' + (idx + 1) + '/' + list.length;
-  };
-  const open = it => { last = it; show(visible().indexOf(it)); lb.classList.add('open'); document.body.classList.add('lock'); $('#lbX').focus(); };
-  const close = () => { lb.classList.remove('open'); document.body.classList.remove('lock'); lbImg.removeAttribute('src'); last && last.focus(); };
-  items.forEach(it => it.addEventListener('click', () => open(it)));
-  $('#lbX').addEventListener('click', close);
-  $('#lbP').addEventListener('click', () => show(idx - 1));
-  $('#lbN').addEventListener('click', () => show(idx + 1));
-  lb.addEventListener('click', e => { if (e.target === lb) close(); });
-  addEventListener('keydown', e => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowLeft') show(idx - 1);
-    else if (e.key === 'ArrowRight') show(idx + 1);
-    else if (e.key === 'Tab') { /* keep focus inside */
-      const f = $$('button', lb); const i = f.indexOf(document.activeElement);
-      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
-    }
-  });
-  let x0 = null;
-  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', e => {
-    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
-  });
-
   /* ---------- i18n (IT default, EN, ES) ---------- */
   const T = {
     en: {
