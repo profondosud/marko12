@@ -696,3 +696,43 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-3px)}
 .profile .side img{position:static!important;display:block}
 .profile .s-right{top:38%;bottom:auto}
 @media (max-width:800px){.profile .s-right{top:42px}}
+/* 2027: foto del telo dietro il sipario */
+.t-photo{aspect-ratio:1122/1402!important;width:min(86vw,560px)!important;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,#000 60%,transparent 92%);mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,#000 60%,transparent 92%)}
+.t-photo img{object-position:50% 50%!important;filter:none!important}
+/* 2022: logo Mondiale Flat Track */
+.s-head{position:relative}
+.s-champ{margin-left:auto;align-self:center;width:clamp(170px,18vw,260px);height:auto;opacity:.95;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+@media (max-width:860px){.s-champ{margin:14px 0 0;width:180px}}
+.s-trio img[src*="c-2022-derapata"]{object-position:78% 60%}
+.s-trio img[src*="c-2022-ranch"]{object-position:center 18%!important}
+.s-trio img[src*="c-2022-sorriso"]{object-position:center 40%!important}
+
+/* ===== SCHEDA STAGIONE: impaginazione pulita ===== */
+.s-card{background:linear-gradient(180deg,rgba(14,14,14,.92),rgba(6,6,6,.92));border:1px solid rgba(238,231,218,.16);clip-path:none;border-radius:2px}
+.s-card::before{width:100%;height:3px;background:linear-gradient(90deg,var(--red) 0 30%,rgba(238,34,54,.25) 30% 100%)}
+.s-card dl{padding:8px 26px}
+.s-card dl div{grid-template-columns:clamp(110px,11vw,150px) minmax(0,1fr);gap:20px;padding:15px 0;align-items:center}
+.s-card dt{display:flex;align-items:center;gap:10px;font:800 italic .95rem/1.1 var(--cond);letter-spacing:.08em;color:var(--red)}
+.s-card dt::before{content:"";flex:none;width:12px;height:3px;background:var(--red);transform:skewX(-30deg)}
+.s-card dd{font:600 1rem/1.4 var(--sans);color:var(--bone)}
+.s-card .stats{grid-template-columns:repeat(auto-fit,minmax(0,1fr));background:rgba(238,34,54,.06)}
+.s-card .stats div{padding:18px 26px;display:flex;flex-direction:column;gap:6px}
+.s-card .stats b{font-size:clamp(2.2rem,3vw,2.8rem);color:#fff}
+.s-card .stats span{font:700 .8rem/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:#bdb7ab}
+@media (max-width:600px){.s-card dl{padding:6px 18px}.s-card dl div{grid-template-columns:1fr;gap:4px;padding:12px 0}.s-card .stats div{padding:14px 18px}}
+/* foto principale pulita, non polaroid */
+.g-main figure.g-photo{position:relative;margin:0;transform:none}
+.g-main figure.g-photo::before{content:"";position:absolute;inset:0;transform:translate(14px,14px);border:2px solid var(--red);z-index:-1}
+.g-main figure.g-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.g-main{isolation:isolate}
+/* foto del quartiere ai lati, intere */
+.profile .side{width:clamp(150px,12.5vw,240px)}
+.profile .s-left{left:2.2vw;top:9%;transform:rotate(-5deg)}
+.profile .s-right{right:2.2vw;top:auto!important;bottom:9%;transform:rotate(4deg)}
+@media (max-width:1250px){.profile .side{width:clamp(110px,10vw,150px);opacity:1}}
+@media (max-width:800px){.profile .side{width:36vw}.profile .s-left{left:4vw;top:14px}.profile .s-right{right:4vw;top:40px!important;bottom:auto}}
+/* 2022: logo nella testata a destra */
+.s-head:has(.s-champ){grid-template-columns:auto minmax(0,1fr) auto}
+.s-head .s-champ{margin:0;align-self:end;width:clamp(160px,15vw,230px)}
+@media (max-width:860px){.s-head:has(.s-champ){grid-template-columns:1fr}.s-head .s-champ{width:170px;margin-top:10px}}
+@media (max-width:800px){.g-main figure.g-photo::before{transform:translate(8px,8px)}.g-main{width:calc(100% - 10px)}}
