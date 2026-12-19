@@ -616,3 +616,34 @@ body::after{display:none}
 @media (max-width:860px){.squad-ph{aspect-ratio:3/4}}
 .btn{white-space:nowrap}
 @media (max-width:400px){.btn{padding-left:20px;gap:12px;letter-spacing:.1em}}
+/* ---------- calendario 2027 ---------- */
+.calendar{padding:var(--sec) 0;border-top:1px solid var(--line)}
+.cal-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:end}
+.cal-head .lead{margin:0}
+.cal-prog{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal-prog div{padding:28px 22px 28px 0}
+.cal-prog div+div{padding-left:22px;border-left:1px solid var(--line)}
+.cal-prog b{display:block;font:900 clamp(3rem,5vw,4.4rem)/.86 var(--cond);color:var(--bone)}
+.cal-prog div:nth-child(2) b{color:var(--red)}
+.cal-prog span{display:block;margin-top:12px;font-weight:600;color:var(--bone)}
+.cal-prog small{display:block;margin-top:6px;font-size:.84rem;color:var(--muted)}
+.cal-list{list-style:none;margin-top:44px;border-top:1px solid var(--line)}
+.cal-r{display:grid;grid-template-columns:150px 70px minmax(0,1fr) auto;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);transition:background .4s,padding .5s var(--ease)}
+.cal-r:hover{background:rgba(255,255,255,.025);padding-left:12px}
+.cal-d{display:flex;align-items:baseline;gap:10px}
+.cal-d b{font:900 2.2rem/1 var(--cond);color:var(--bone)}
+.cal-d i{font:700 .72rem var(--sans);letter-spacing:.18em;text-transform:uppercase;font-style:normal;color:var(--muted)}
+.cal-n{font:900 1.1rem var(--cond);color:var(--muted);letter-spacing:.04em}
+.cal-p{font:900 clamp(1.4rem,2.2vw,1.9rem)/1 var(--cond);text-transform:uppercase;color:var(--bone)}
+.cal-t{font:600 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cal-r.wc{background:linear-gradient(90deg,rgba(232,19,43,.12),transparent 70%);box-shadow:inset 3px 0 0 var(--red);padding-left:14px}
+.cal-r.wc .cal-n{color:var(--red)}
+.cal-r.wc em{font-style:normal;color:var(--red-2)}
+.cal-r.tba .cal-p{color:var(--muted);font:500 1rem var(--sans);text-transform:none}
+@media (max-width:860px){
+  .cal-head{grid-template-columns:1fr}
+  .cal-prog{grid-template-columns:1fr 1fr}.cal-prog div:nth-child(3){border-left:0;padding-left:0}.cal-prog div:nth-child(n+3){border-top:1px solid var(--line)}
+  .cal-r{grid-template-columns:96px minmax(0,1fr);gap:4px 14px}
+  .cal-d{grid-row:span 3;flex-direction:column;gap:4px}
+  .cal-n{font-size:.95rem}.cal-t{font-size:.72rem}
+}
