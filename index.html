@@ -37,7 +37,12 @@
 <a href="#calendario" data-cfg="mCal">Calendario 2027</a>
 <a href="#social" data-i18n="nSocial">Media &amp; Sponsor</a>
 <a href="#contatti" data-i18n="nContact">Contatti</a></div>
-  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Apri menu"><i></i><i></i></button>
+  <div class="lang" role="group" aria-label="Lingua">
+    <button type="button" data-lang="it" aria-pressed="true">IT</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+  </div>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Apri menu"><i></i><i></i></button>
 </div></nav>
 <div class="menu" id="menu" aria-hidden="true">
   <div class="m-check top" aria-hidden="true"></div>
@@ -50,11 +55,7 @@
     <li><a href="#social"><span class="plate cond it">03</span><span class="m-lab" data-i18n="nSocial">Media &amp; Sponsor</span></a></li>
     <li><a href="#contatti"><span class="plate cond it">04</span><span class="m-lab" data-i18n="nContact">Contatti</span></a></li>
   </ul>
-  <div class="lang" role="group" aria-label="Lingua">
-    <button type="button" data-lang="it" aria-pressed="true">IT</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    <button type="button" data-lang="es" aria-pressed="false">ES</button>
-  </div>
+  
   <p class="m-foot">#12 · Velocità &amp; Flat Track · @markopaonessa12</p>
   <div class="m-check bot" aria-hidden="true"></div>
 </div>
@@ -67,9 +68,8 @@
   </picture>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-in wrap">
-    <h1 class="rider">Marco Paonessa <em>12</em></h1>
+    <h1 class="rider">Marco <span>Paonessa</span> <em>12</em></h1>
   </div>
-</header>
 <div class="podium-bar wrap">
     <p class="claim" data-i18n="heroClaim">Un sogno grande dal profondo Sud</p>
     <div class="ctas">
@@ -78,6 +78,7 @@
     </div>
   </div>
 
+</header>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Velocità</span><b>12</b><span>Terra</span><b>12</b><span>Passione</span><b>12</b><span>Velocità</span><b>12</b><span>Terra</span><b>12</b><span>Passione</span><b>12</b><span>Velocità</span><b>12</b><span>Terra</span><b>12</b><span>Passione</span><b>12</b><span>Velocità</span><b>12</b><span>Terra</span><b>12</b><span>Passione</span><b>12</b></div></div>
 
 <section class="profile" id="profilo">
@@ -377,7 +378,7 @@
   <span><b class="street ft">Profondo Sud</b> · © <span id="yr">2026</span> Marco Paonessa · MARKO12. <span data-i18n="credits">Foto: archivio del pilota, crediti dei fotografi dove indicati.</span></span>
 </div></footer>
 
-<div class="cursor" aria-hidden="true"></div>
+
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
