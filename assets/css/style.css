@@ -1099,3 +1099,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
 html.intro-on body > :not(.intro):not(script):not(style){visibility:hidden!important}
 html.intro-on body::after{display:none!important}
 @media (max-width:700px){.ss-wrap{width:94vw}}
+/* copertina fino al bordo alto, niente barra nera */
+.hero picture{top:0!important;height:100%!important}
+/* lightbox chiusa: davvero assente */
+.lightbox[hidden]{display:none!important}
