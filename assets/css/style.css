@@ -1051,3 +1051,10 @@ body::after{display:none}
  .hero .claim{font-size:clamp(1.05rem,4.7vw,1.8rem);letter-spacing:.065em}
  .hero .ctas .btn{font-size:.84rem;padding:8px 14px;gap:4px}
 }
+/* testo dei pulsanti più grande e in grassetto, ovunque */
+.btn,.btn .btn-t,.btn .btn-t>span,.hero .ctas .btn,#insieme .btn,#insieme .btn.ghost,#cform .btn.send{font-size:1.06rem!important;font-weight:800!important;letter-spacing:.02em}
+.btn{min-height:58px}
+@media (max-width:700px){.btn,.btn .btn-t,.btn .btn-t>span,.hero .ctas .btn,#insieme .btn,#insieme .btn.ghost,#cform .btn.send{font-size:1rem!important}.hero .ctas .btn{padding:12px 18px}}
+@media (min-width:701px){.btn,.btn .btn-t,.btn .btn-t>span,.hero .ctas .btn,#insieme .btn,#insieme .btn.ghost,#cform .btn.send{font-size:1.16rem!important}.hero .ctas .btn{padding:14px 28px!important;min-height:62px}}
+@media (max-width:700px){.hero .ctas{flex-direction:column;align-items:stretch;gap:10px}.hero .ctas .btn{width:100%;justify-content:space-between;white-space:nowrap;padding:14px 20px!important;min-height:56px}.btn .btn-t,.btn .btn-t>span{white-space:nowrap;overflow:visible}}
+@media (max-width:700px){.hero .ctas{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;width:100%;max-width:360px}.hero .ctas .btn{width:100%!important}}
