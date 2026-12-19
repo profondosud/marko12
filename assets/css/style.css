@@ -1080,3 +1080,9 @@ body::after{display:none}
 .lightbox button:hover{color:var(--red)}
 .lb-close{position:absolute;top:14px;right:14px;font-size:2.4rem!important}
 @media (max-width:700px){.lightbox{grid-template-columns:44px 1fr 44px}.lightbox button{width:44px}}
+/* powered by SWITCHUP */
+.powered{display:inline-flex;align-items:center;gap:10px;font:600 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.85;transition:opacity .3s}
+.powered img{height:26px;width:auto}
+.powered:hover{opacity:1;color:var(--bone)}
+footer .wrap{flex-wrap:wrap}
+@media (max-width:700px){.powered{margin-top:6px}}
