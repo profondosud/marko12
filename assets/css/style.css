@@ -594,3 +594,25 @@ body::after{display:none}
 .manifesto{color:var(--bone)}
 .kicker{color:var(--red)}
 .why li{border-top-color:var(--line-2)}
+/* campagna: riscontro + Squadra 12 */
+.roi{margin-top:clamp(70px,8vw,120px)}
+.roi-head{max-width:760px}
+.roi h3{font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:.92;color:var(--bone);margin-top:18px}
+.roi-head p{margin-top:18px;color:var(--muted);font-size:1.08rem;max-width:58ch}
+.roi-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--line)}
+.roi-steps li{padding:26px 24px 0 0}
+.roi-steps li+li{padding-left:24px;border-left:1px solid var(--line)}
+.roi-steps b{display:block;font:900 1rem var(--cond);color:var(--red);letter-spacing:.06em}
+.roi-steps strong{display:block;margin-top:14px;font:900 1.6rem/1 var(--cond);text-transform:uppercase;color:var(--bone)}
+.roi-steps span{display:block;margin-top:10px;font-size:.94rem;color:var(--muted)}
+.squad{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);margin-top:clamp(56px,6vw,90px);border:1px solid var(--line);background:var(--ink-2)}
+.squad-ph{position:relative;overflow:hidden;min-height:360px}
+.squad-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.squad-tx{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.squad-tx p{margin-top:16px;color:var(--muted);max-width:52ch}
+.squad-tx .btn{margin-top:28px}
+@media (max-width:860px){.roi-steps{grid-template-columns:1fr 1fr}.roi-steps li:nth-child(3){border-left:0;padding-left:0}.roi-steps li:nth-child(n+3){border-top:1px solid var(--line);margin-top:24px}.squad{grid-template-columns:1fr}.squad-ph{min-height:0;aspect-ratio:4/3}}
+.squad-ph img{object-position:50% 20%}
+@media (max-width:860px){.squad-ph{aspect-ratio:3/4}}
+.btn{white-space:nowrap}
+@media (max-width:400px){.btn{padding-left:20px;gap:12px;letter-spacing:.1em}}
