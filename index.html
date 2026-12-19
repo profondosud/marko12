@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,9 +16,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png">
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/saira-extra-condensed-latin-900-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width:701px)">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-2x.webp" media="(min-width:701px)">
 <link rel="preload" as="image" href="assets/img/hero-m.webp" media="(max-width:700px)">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.replace("no-js","js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marco Paonessa","alternateName":"MARKO12","birthDate":"2006-01-26","birthPlace":"Catanzaro","jobTitle":"Pilota motociclistico","email":"mailto:marcopaonessa2006@gmail.com","sameAs":["https://www.instagram.com/markopaonessa12/","https://www.tiktok.com/@marco.twelveee"]}</script>
 </head>
 <body>
@@ -56,20 +58,22 @@
 <header class="hero" id="top">
   <picture>
     <source media="(max-width:700px)" srcset="assets/img/hero-m.webp">
-    <img src="assets/img/hero.webp" alt="Marco Paonessa in piega sul cordolo con l’Aprilia numero 12" width="1440" height="960" fetchpriority="high">
+    <img src="assets/img/hero-2x.webp" alt="Marco Paonessa in piega sul cordolo con l’Aprilia numero 12" width="1440" height="960" fetchpriority="high">
   </picture>
-  <div class="slash" aria-hidden="true"></div>
-  <span class="scroll-cue" aria-hidden="true">Scroll</span>
+  <canvas id="hero-gl" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-meta wrap" aria-hidden="true"><span>#12 · Marco Paonessa</span><span class="hm-mid">Velocità &amp; Flat Track</span><span class="scroll-cue"><i></i>Scroll</span></div>
   <div class="hero-in wrap">
     <h1><span class="sr">South-Side Hustler · MARKO12 — Marco Paonessa</span><img class="h-ss" src="assets/brand/southside-white.webp" alt="" width="1600" height="684"></h1>
     
     <p class="claim" data-i18n="heroClaim">Un sogno grande dal profondo Sud</p>
     <div class="ctas">
-      <a class="btn" href="#carriera"><span data-i18n="ctaCareer">Scopri il mio percorso</span><span aria-hidden="true">→</span></a>
-      <a class="btn ghost" href="#contatti"><span data-i18n="ctaContact">Contattaci</span></a>
+      <a class="btn" href="#carriera" data-magnetic><span class="btn-t"><span data-i18n="ctaCareer">Scopri il mio percorso</span></span><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      <a class="btn ghost" href="#contatti" data-magnetic><span class="btn-t"><span data-i18n="ctaContact">Contattaci</span></span><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
     </div>
   </div>
 </header>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Profondo Sud</span><b>12</b><span>Velocità</span><b>12</b><span>Flat Track</span><b>12</b><span>Gagliano · 88100</span><b>12</b><span>Profondo Sud</span><b>12</b><span>Velocità</span><b>12</b><span>Flat Track</span><b>12</b><span>Gagliano · 88100</span><b>12</b></div></div>
 
 <section class="profile" id="profilo">
   <div class="zip" aria-hidden="true">88100</div>
@@ -82,7 +86,7 @@
   <div class="rv">
     <span class="kicker" data-i18n="kProfile">Da dove nasce tutto</span>
     <h2 class="h2"><span class="street">Gagliano</span><span class="cond it sub" data-i18n="hProfile2">Catanzaro · Profondo Sud</span></h2>
-    <p class="lead" data-i18n="profileLead">Marco Paonessa nasce nel 2006 a Gagliano, quartiere popolare di Catanzaro, in una realtà in cui arrivare a fine mese non era scontato. Da lì nasce la sua determinazione: a 7 anni è già in gara e da allora trasforma ogni ostacolo in velocità, fino ai titoli in Italia e in Europa e al Mondiale. Oggi vive e si allena a Valencia.</p>
+    <p class="lead manifesto" data-manifesto data-i18n="profileLead">Marco Paonessa nasce nel 2006 a Gagliano, quartiere popolare di Catanzaro, in una realtà in cui arrivare a fine mese non era scontato. Da lì nasce la sua determinazione: a 7 anni è già in gara e da allora trasforma ogni ostacolo in velocità, fino ai titoli in Italia e in Europa e al Mondiale. Oggi vive e si allena a Valencia.</p>
     <div class="facts">
       <div><b>7</b><span data-i18n="f1">anni, prima gara</span></div>
       <div><b>#12</b><span data-i18n="f2">numero di gara</span></div>
@@ -92,6 +96,8 @@
 </div></section>
 
 <section class="teaser27" id="progetto-2027" aria-label="Stagione 2027">
+  <div class="t-bg"><img src="assets/img/t27-telo.webp" srcset="assets/img/t27-telo-s.webp 700w, assets/img/t27-telo.webp 1122w" sizes="(max-width:700px) 90vw, 560px" alt="Moto da Flat Track coperta da un telo nero su una pista di terra di notte, con la bandiera italiana" width="1122" height="1402"></div>
+  <div class="t-light" aria-hidden="true"></div>
   <div class="t-valance" aria-hidden="true"></div>
   <div class="t-cur l" aria-hidden="true"></div><div class="t-cur r" aria-hidden="true"></div>
   <div class="t-stage">
@@ -99,7 +105,6 @@
     <div class="t-year cond it">2027</div>
     <div class="t-soon cond it">Coming soon!</div>
     <p class="t-sub" data-i18n="t27sub">Nuovo anno, nuova sfida: il ritorno al Flat Track.</p>
-    <figure class="t-photo"><img src="assets/img/t27-telo.webp" srcset="assets/img/t27-telo-s.webp 700w, assets/img/t27-telo.webp 1122w" sizes="(max-width:700px) 90vw, 560px" alt="Moto da Flat Track coperta da un telo nero su una pista di terra di notte, con la bandiera italiana" width="1122" height="1402" loading="lazy"></figure>
   </div>
 </section>
 
@@ -116,7 +121,7 @@
         <div class="s-year cond it rv">2026</div>
         <div class="s-title rv"><span class="stag"><span data-i18n="z1g">ESBK</span></span><h3 class="street" data-i18n="z1t">Nuovo capitolo in Spagna</h3><div class="meta"><span class="stag o"><span data-i18n="z1m0">Spagna</span></span><span class="stag o"><span data-i18n="z1m1">Budget ridotto</span></span><span class="stag hl"><span data-i18n="z1hl">P8 · Navarra · Estoril</span></span></div></div>
       </header>
-      <div class="s-media"><span class="s-no" aria-hidden="true">#21 · ESBK</span><figure class="s-main rv"><img src="assets/img/c-2026-piega.webp" srcset="assets/img/c-2026-piega-s.webp 800w, assets/img/c-2026-piega.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega con l’Aprilia numero 21 nell’ESBK" width="1600" height="1600" loading="lazy"><figcaption data-i18n="cap_c_2026_piega">ESBK · Aprilia RS 660</figcaption></figure><figure class="s-side rv"><img src="assets/img/c-2026-pit.webp" srcset="assets/img/c-2026-pit-s.webp 800w, assets/img/c-2026-pit.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco esce dai box con l’Aprilia numero 21" width="1600" height="1066" loading="lazy"><figcaption data-i18n="cap_c_2026_pit">Pit lane</figcaption></figure></div>
+      <div class="s-media"><span class="s-no" aria-hidden="true">#21 · ESBK</span><figure style="--ar:1.0000" class="s-main rv"><img src="assets/img/c-2026-piega.webp" srcset="assets/img/c-2026-piega-s.webp 800w, assets/img/c-2026-piega.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega con l’Aprilia numero 21 nell’ESBK" width="1600" height="1600" loading="lazy"><figcaption data-i18n="cap_c_2026_piega">ESBK · Aprilia RS 660</figcaption></figure><figure style="--ar:1.5009" class="s-side rv"><img src="assets/img/c-2026-pit.webp" srcset="assets/img/c-2026-pit-s.webp 800w, assets/img/c-2026-pit.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco esce dai box con l’Aprilia numero 21" width="1600" height="1066" loading="lazy"><figcaption data-i18n="cap_c_2026_pit">Pit lane</figcaption></figure></div>
       <div class="s-body">
         <div class="s-copy rv"><p class="s-lead cond it" data-i18n="z1l"><em>P8 a Navarra e a Estoril</em> nell’ESBK.</p><p data-i18n="z1c">Marco sceglie la Spagna come base per allenarsi e crescere. Con un budget ridotto affronta il campionato ESBK e chiude ottavo in entrambi i round disputati, a Navarra e a Estoril. Conclusa l’esperienza con il team, concentra tutta la preparazione sul progetto Flat Track 2027.</p></div>
         <aside class="s-card rv"><dl><div><dt data-i18n="z1d0">Campionato</dt><dd data-i18n="z1v0">ESBK</dd></div><div><dt data-i18n="z1d1">Base</dt><dd data-i18n="z1v1">Valencia</dd></div><div><dt data-i18n="z1d2">Risultati</dt><dd data-i18n="z1v2">P8 Navarra · P8 Estoril</dd></div></dl><div class="stats"><div><b>P8</b><span data-i18n="z1s0">Navarra</span></div><div><b>P8</b><span data-i18n="z1s1">Estoril</span></div></div></aside>
@@ -131,7 +136,7 @@
         <div class="s-year cond it rv">2025</div>
         <div class="s-title rv"><span class="stag"><span data-i18n="z2g">Trofeo Aprilia RS 660</span></span><h3 class="street" data-i18n="z2t">Trofeo Aprilia RS 660</h3><div class="meta"><span class="stag o"><span data-i18n="z2m0">MMR / IVR Project</span></span><span class="stag o"><span data-i18n="z2m1">Aprilia RS 660</span></span><span class="stag o"><span data-i18n="z2m2">Michelin</span></span><span class="stag hl"><span data-i18n="z2hl">P3 · Mugello</span></span></div></div>
       </header>
-      <div class="s-media single stack"><span class="s-no" aria-hidden="true">#12 · RS 660</span><figure class="s-full rv"><img src="assets/img/c-podio-mugello.webp" srcset="assets/img/c-podio-mugello-s.webp 800w, assets/img/c-podio-mugello.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco sul podio del Mugello con il trofeo del terzo posto" width="1440" height="960" loading="lazy"><figcaption data-i18n="cap_c_podio_mugello">Podio · 3° Mugello</figcaption></figure></div>
+      <div class="s-media single stack"><span class="s-no" aria-hidden="true">#12 · RS 660</span><figure style="--ar:1.5000" class="s-full rv"><img src="assets/img/c-podio-mugello.webp" srcset="assets/img/c-podio-mugello-s.webp 800w, assets/img/c-podio-mugello.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco sul podio del Mugello con il trofeo del terzo posto" width="1440" height="960" loading="lazy"><figcaption data-i18n="cap_c_podio_mugello">Podio · 3° Mugello</figcaption></figure></div>
       <div class="s-body">
         <div class="s-copy rv"><p class="s-lead cond it" data-i18n="z2l"><em>Podio e giro veloce</em> al Mugello, vittoria a Vallelunga.</p><p data-i18n="z2c">Una stagione che conferma la sua velocità: terzo posto e giro più veloce al Mugello, sempre in lotta per il podio. Anche dopo il cambio di squadra a metà anno resta competitivo: a Imola, senza conoscere la pista, è nel gruppo di testa. A fine anno Michelin lo sceglie per testare le proprie gomme in Coppa Italia e lui risponde vincendo a Vallelunga. Le sue prestazioni attirano l’interesse del Mondiale SBK, classe Sportbike.</p></div>
         <aside class="s-card rv"><dl><div><dt data-i18n="z2d0">Campionato</dt><dd data-i18n="z2v0">Trofeo Aprilia RS 660</dd></div><div><dt data-i18n="z2d1">Team</dt><dd data-i18n="z2v1">MMR / IVR Project</dd></div><div><dt data-i18n="z2d2">Moto</dt><dd data-i18n="z2v2">Aprilia RS 660 · #12</dd></div></dl><div class="stats"><div><b>P3</b><span data-i18n="z2s0">Mugello</span></div><div><b>GV</b><span data-i18n="z2s1">Giro veloce</span></div><div><b>P1</b><span data-i18n="z2s2">Vallelunga</span></div></div></aside>
@@ -146,7 +151,7 @@
         <div class="s-year cond it rv">2024</div>
         <div class="s-title rv"><span class="stag"><span data-i18n="z3g">Alpe Adria</span></span><h3 class="street" data-i18n="z3t">Gradara Corse · Alpe Adria</h3><div class="meta"><span class="stag o"><span data-i18n="z3m0">Gradara Corse</span></span><span class="stag o"><span data-i18n="z3m1">Aprilia RS 660</span></span><span class="stag hl"><span data-i18n="z3hl">Vittoria · Alpe Adria</span></span></div></div>
       </header>
-      <div class="s-trio"><span class="s-no" aria-hidden="true">#112 · RS 660</span><figure class="t-a rv"><img src="assets/img/c-gradara-112.webp" srcset="assets/img/c-gradara-112-s.webp 800w, assets/img/c-gradara-112.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega con l’Aprilia di Gradara Corse" width="1440" height="1428" loading="lazy"><figcaption data-i18n="cap_c_gradara_112">Gradara Corse · Aprilia RS 660</figcaption></figure><figure class="t-b rv"><img src="assets/img/c-gradara-casco.webp" srcset="assets/img/c-gradara-casco-s.webp 800w, assets/img/c-gradara-casco.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco con il casco nel box di Gradara Corse" width="1440" height="1440" loading="lazy"><figcaption data-i18n="cap_c_gradara_casco">Nel box</figcaption></figure><figure class="t-c rv"><img src="assets/img/c-alpeadria-trofei.webp" srcset="assets/img/c-alpeadria-trofei-s.webp 800w, assets/img/c-alpeadria-trofei.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="I trofei dell’Alpe Adria: Sportbike e poleman" width="1440" height="1440" loading="lazy"><figcaption data-i18n="cap_c_alpeadria_trofei">Trofei Alpe Adria</figcaption></figure></div>
+      <div class="s-trio" style="--ga:1.0084;--gr:0.5000"><span class="s-no" aria-hidden="true">#112 · RS 660</span><figure style="--ar:1.0084" class="t-a rv"><img src="assets/img/c-gradara-112.webp" srcset="assets/img/c-gradara-112-s.webp 800w, assets/img/c-gradara-112.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega con l’Aprilia di Gradara Corse" width="1440" height="1428" loading="lazy"><figcaption data-i18n="cap_c_gradara_112">Gradara Corse · Aprilia RS 660</figcaption></figure><div class="t-col"><figure style="--ar:1.0000" class="t-b rv"><img src="assets/img/c-gradara-casco.webp" srcset="assets/img/c-gradara-casco-s.webp 800w, assets/img/c-gradara-casco.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco con il casco nel box di Gradara Corse" width="1440" height="1440" loading="lazy"><figcaption data-i18n="cap_c_gradara_casco">Nel box</figcaption></figure><figure style="--ar:1.0000" class="t-c rv"><img src="assets/img/c-alpeadria-trofei.webp" srcset="assets/img/c-alpeadria-trofei-s.webp 800w, assets/img/c-alpeadria-trofei.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="I trofei dell’Alpe Adria: Sportbike e poleman" width="1440" height="1440" loading="lazy"><figcaption data-i18n="cap_c_alpeadria_trofei">Trofei Alpe Adria</figcaption></figure></div></div>
       <div class="s-body">
         <div class="s-copy rv"><p class="s-lead cond it" data-i18n="z3l"><em>Vittoria all’Alpe Adria</em> dopo l’operazione al braccio.</p><p data-i18n="z3c">Con Gradara Corse affronta un campionato di altissimo livello e cresce al fianco di compagni di riferimento. Corre gran parte della stagione con una sindrome compartimentale al braccio destro: dopo l’intervento torna subito davanti e chiude l’anno vincendo all’Alpe Adria.</p></div>
         <aside class="s-card rv"><dl><div><dt data-i18n="z3d0">Team</dt><dd data-i18n="z3v0">Gradara Corse</dd></div><div><dt data-i18n="z3d1">Moto</dt><dd data-i18n="z3v1">Aprilia RS 660</dd></div><div><dt data-i18n="z3d2">Ostacolo</dt><dd data-i18n="z3v2">Sindrome compartimentale, braccio destro</dd></div><div><dt data-i18n="z3d3">Risultato</dt><dd data-i18n="z3v3">Vittoria Alpe Adria</dd></div></dl><div class="stats"><div><b>P1</b><span data-i18n="z3s0">Alpe Adria</span></div></div></aside>
@@ -161,7 +166,7 @@
         <div class="s-year cond it rv">2023</div>
         <div class="s-title rv"><span class="stag"><span data-i18n="z4g">Pirelli Cup 600 SC3</span></span><h3 class="street" data-i18n="z4t">Titolo Pirelli Cup 600</h3><div class="meta"><span class="stag o"><span data-i18n="z4m0">600 cc</span></span><span class="stag o"><span data-i18n="z4m1">Gomme SC3</span></span><span class="stag hl"><span data-i18n="z4hl">Campione</span></span></div></div>
       </header>
-      <div class="s-media"><span class="s-no" aria-hidden="true">#187 · 600</span><figure class="s-main rv"><img src="assets/img/c-2023-piega.webp" srcset="assets/img/c-2023-piega-s.webp 800w, assets/img/c-2023-piega.webp 1365w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega al Mugello con la Honda 600 numero 187" width="1365" height="910" loading="lazy"><figcaption data-i18n="cap_c_2023_piega">Mugello · Honda 600</figcaption></figure><figure class="s-side rv"><img src="assets/img/c-2023-squadra.webp" srcset="assets/img/c-2023-squadra-s.webp 800w, assets/img/c-2023-squadra.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco con la squadra e i trofei nella pit lane del Mugello" width="1440" height="1800" loading="lazy"><figcaption data-i18n="cap_c_2023_squadra">Squadra e trofei</figcaption></figure></div>
+      <div class="s-media"><span class="s-no" aria-hidden="true">#187 · 600</span><figure style="--ar:1.5000" class="s-main rv"><img src="assets/img/c-2023-piega.webp" srcset="assets/img/c-2023-piega-s.webp 800w, assets/img/c-2023-piega.webp 1365w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega al Mugello con la Honda 600 numero 187" width="1365" height="910" loading="lazy"><figcaption data-i18n="cap_c_2023_piega">Mugello · Honda 600</figcaption></figure><figure style="--ar:0.8000" class="s-side rv"><img src="assets/img/c-2023-squadra.webp" srcset="assets/img/c-2023-squadra-s.webp 800w, assets/img/c-2023-squadra.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco con la squadra e i trofei nella pit lane del Mugello" width="1440" height="1800" loading="lazy"><figcaption data-i18n="cap_c_2023_squadra">Squadra e trofei</figcaption></figure></div>
       <div class="s-body">
         <div class="s-copy rv"><p class="s-lead cond it" data-i18n="z4l"><em>Campione Pirelli Cup 600 SC3</em> con due gare d’anticipo.</p><p data-i18n="z4c">Primo anno in classe 600 e subito il titolo: Marco si adatta rapidamente alla categoria e alle gomme dure SC3 con temperature elevate, e chiude il campionato con due gare d’anticipo.</p></div>
         <aside class="s-card rv"><dl><div><dt data-i18n="z4d0">Campionato</dt><dd data-i18n="z4v0">Pirelli Cup 600 SC3</dd></div><div><dt data-i18n="z4d1">Moto</dt><dd data-i18n="z4v1">Honda 600</dd></div><div><dt data-i18n="z4d2">Risultato</dt><dd data-i18n="z4v2">Campione</dd></div></dl><div class="stats"><div><b>P1</b><span data-i18n="z4s0">Campionato</span></div><div><b>-2</b><span data-i18n="z4s1">Gare d’anticipo</span></div></div></aside>
@@ -177,7 +182,7 @@
         <div class="s-title rv"><span class="stag"><span data-i18n="z5g">Mondiale Flat Track</span></span><h3 class="street" data-i18n="z5t">Ranch Yamaha e Mondiale Flat Track</h3><div class="meta"><span class="stag o"><span data-i18n="z5m0">Yamaha bLU cRU</span></span><span class="stag o"><span data-i18n="z5m1">R3 Cup · MMR</span></span><span class="stag hl"><span data-i18n="z5hl">Mondiale a 16 anni</span></span></div></div>
       <div class="s-logos"><img class="s-champ" src="assets/brand/fim-flattrack-wc.webp" alt="FIM Flat Track World Championship" width="520" height="165" loading="lazy"><img class="s-vr" src="assets/brand/vr46.webp" alt="VR46" width="217" height="71" loading="lazy"></div>
       </header>
-      <div class="s-trio"><span class="s-no" aria-hidden="true">#12 · Flat Track</span><figure class="t-a rv"><img src="assets/img/c-2022-derapata.webp" srcset="assets/img/c-2022-derapata-s.webp 800w, assets/img/c-2022-derapata.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in derapata sulla pista in terra con la moto da Flat Track" width="1440" height="1800" loading="lazy"><figcaption data-i18n="cap_c_2022_derapata">Flat Track</figcaption></figure><figure class="t-b rv"><img src="assets/img/c-2022-ranch.webp" srcset="assets/img/c-2022-ranch-s.webp 800w, assets/img/c-2022-ranch.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco sotto l’insegna del Motor Ranch VR46" width="1440" height="1800" loading="lazy"><figcaption data-i18n="cap_c_2022_ranch">Motor Ranch VR46</figcaption></figure><figure class="t-c rv"><img src="assets/img/c-2022-sorriso.webp" srcset="assets/img/c-2022-sorriso-s.webp 800w, assets/img/c-2022-sorriso.webp 524w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco sorridente con il suo preparatore nel paddock Flat Track (foto Roberto Tomba)" width="524" height="366" loading="lazy"><figcaption data-i18n="cap_c_2022_sorriso">Paddock Flat Track</figcaption></figure></div>
+      <div class="s-trio" style="--ga:0.8000;--gr:0.5133"><span class="s-no" aria-hidden="true">#12 · Flat Track</span><figure style="--ar:0.8000" class="t-a rv"><img src="assets/img/c-2022-derapata.webp" srcset="assets/img/c-2022-derapata-s.webp 800w, assets/img/c-2022-derapata.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in derapata sulla pista in terra con la moto da Flat Track" width="1440" height="1800" loading="lazy"><figcaption data-i18n="cap_c_2022_derapata">Flat Track</figcaption></figure><div class="t-col"><figure style="--ar:0.8000" class="t-b rv"><img src="assets/img/c-2022-ranch.webp" srcset="assets/img/c-2022-ranch-s.webp 800w, assets/img/c-2022-ranch.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco sotto l’insegna del Motor Ranch VR46" width="1440" height="1800" loading="lazy"><figcaption data-i18n="cap_c_2022_ranch">Motor Ranch VR46</figcaption></figure><figure style="--ar:1.4323" class="t-c rv"><img src="assets/img/c-2022-sorriso-2x.webp" srcset="assets/img/c-2022-sorriso-2x.webp 1100w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco sorridente con il suo preparatore nel paddock Flat Track (foto Roberto Tomba)" width="1100" height="768" loading="lazy"><figcaption data-i18n="cap_c_2022_sorriso">Paddock Flat Track</figcaption></figure></div></div>
       <div class="s-body">
         <div class="s-copy rv"><p class="s-lead cond it" data-i18n="z5l"><em>A 16 anni</em>, il più giovane al mondo nel Mondiale Flat Track.</p><p data-i18n="z5c">Un anno da protagonista su asfalto e su terra. Yamaha lo seleziona per il campus bLU cRU al Ranch di Valentino Rossi, dove è il più veloce e il migliore nella prova fisica. A 16 anni debutta nel FIM Flat Track World Championship a Boves, il più giovane al mondo a riuscirci, e corre Campionato Italiano e Coppa Italia Flat Track. Su asfalto, nella R3 Cup con MMR, mostra un grande potenziale.</p></div>
         <aside class="s-card rv"><dl><div><dt data-i18n="z5d0">Mondiale</dt><dd data-i18n="z5v0">FIM Flat Track World Championship · Boves</dd></div><div><dt data-i18n="z5d1">Ranch VR46</dt><dd data-i18n="z5v1">Il più veloce e il migliore nella prova fisica</dd></div><div><dt data-i18n="z5d2">Italia</dt><dd data-i18n="z5v2">Campionato Italiano e Coppa Italia Flat Track</dd></div><div><dt data-i18n="z5d3">Asfalto</dt><dd data-i18n="z5v3">Yamaha R3 Cup · MMR</dd></div></dl><div class="stats"><div><b>16</b><span data-i18n="z5s0">Anni al debutto mondiale</span></div><div><b>P1</b><span data-i18n="z5s1">Al Ranch VR46</span></div></div></aside>
@@ -192,7 +197,7 @@
         <div class="s-year cond it rv">2021</div>
         <div class="s-title rv"><span class="stag"><span data-i18n="z6g">Yamaha R3 Cup</span></span><h3 class="street" data-i18n="z6t">Yamaha R3 Cup</h3><div class="meta"><span class="stag o"><span data-i18n="z6m0">Yamaha R3</span></span><span class="stag hl"><span data-i18n="z6hl">Pole · Record · Vittoria</span></span></div></div>
       </header>
-      <div class="s-media"><span class="s-no" aria-hidden="true">#12 · R3 Cup</span><figure class="s-main rv"><img src="assets/img/c-r3-mugello.webp" srcset="assets/img/c-r3-mugello-s.webp 800w, assets/img/c-r3-mugello.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega con la Yamaha R3 al Mugello" width="1600" height="1066" loading="lazy"><figcaption data-i18n="cap_c_r3_mugello">Mugello · Yamaha R3</figcaption></figure><figure class="s-side rv"><img src="assets/img/c-blucru.webp" srcset="assets/img/c-blucru-s.webp 800w, assets/img/c-blucru.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco nel paddock della Yamaha R3 Cup, 2021 (foto Roberto Tomba)" width="1600" height="1068" loading="lazy"><figcaption data-i18n="cap_c_blucru">Paddock R3 Cup</figcaption></figure></div>
+      <div class="s-media"><span class="s-no" aria-hidden="true">#12 · R3 Cup</span><figure style="--ar:1.5009" class="s-main rv"><img src="assets/img/c-r3-mugello.webp" srcset="assets/img/c-r3-mugello-s.webp 800w, assets/img/c-r3-mugello.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega con la Yamaha R3 al Mugello" width="1600" height="1066" loading="lazy"><figcaption data-i18n="cap_c_r3_mugello">Mugello · Yamaha R3</figcaption></figure><figure style="--ar:1.4981" class="s-side rv"><img src="assets/img/c-blucru.webp" srcset="assets/img/c-blucru-s.webp 800w, assets/img/c-blucru.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco nel paddock della Yamaha R3 Cup, 2021 (foto Roberto Tomba)" width="1600" height="1068" loading="lazy"><figcaption data-i18n="cap_c_blucru">Paddock R3 Cup</figcaption></figure></div>
       <div class="s-body">
         <div class="s-copy rv"><p class="s-lead cond it" data-i18n="z6l"><em>Pole, record della pista, podio e vittoria</em> in avvio di campionato.</p><p data-i18n="z6c">Il noto pilota Emanuele Pusceddu lo sceglie per correre nella sua squadra, la EMC2 Squadra Corse. Partenza da protagonista: pole, record della pista, podio e vittoria. Una squalifica contestata e un infortunio interrompono la stagione, ma la sua velocità è ormai dimostrata.</p></div>
         <aside class="s-card rv"><dl><div><dt data-i18n="z6d0">Campionato</dt><dd data-i18n="z6v0">Yamaha R3 Cup</dd></div><div><dt data-i18n="z6d1">Squadra</dt><dd data-i18n="z6v1">EMC2 Squadra Corse · scelto da Emanuele Pusceddu</dd></div><div><dt data-i18n="z6d2">Avvio</dt><dd data-i18n="z6v2">Pole, record della pista, podio, vittoria</dd></div><div><dt data-i18n="z6d3">Stop</dt><dd data-i18n="z6v3">Squalifica contestata e infortunio</dd></div></dl><div class="stats"><div><b>P1</b><span data-i18n="z6s0">Pole</span></div><div><b>REC</b><span data-i18n="z6s1">Pista</span></div><div><b>1°</b><span data-i18n="z6s2">Vittoria</span></div></div></aside>
@@ -207,7 +212,7 @@
         <div class="s-year cond it rv">2020</div>
         <div class="s-title rv"><span class="stag"><span data-i18n="z7g">Yamaha R3 Cup</span></span><h3 class="street" data-i18n="z7t">Debutto in R3 Cup</h3><div class="meta"><span class="stag o"><span data-i18n="z7m0">Debutto</span></span><span class="stag hl"><span data-i18n="z7hl">Gruppo di testa</span></span></div></div>
       </header>
-      <div class="s-media"><span class="s-no" aria-hidden="true">#12 · R3 Cup</span><figure class="s-main rv"><img src="assets/img/c-2020-piega.webp" srcset="assets/img/c-2020-piega-s.webp 800w, assets/img/c-2020-piega.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega con la Yamaha R3 numero 12, 2020" width="1440" height="1440" loading="lazy"><figcaption data-i18n="cap_c_2020_piega">Debutto · Yamaha R3</figcaption></figure><figure class="s-side rv"><img src="assets/img/c-r3-azione.webp" srcset="assets/img/c-r3-azione-s.webp 800w, assets/img/c-r3-azione.webp 640w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in azione con la Yamaha R3, 2020" width="640" height="640" loading="lazy"><figcaption data-i18n="cap_c_r3_azione">Gruppo di testa</figcaption></figure></div>
+      <div class="s-media"><span class="s-no" aria-hidden="true">#12 · R3 Cup</span><figure style="--ar:1.0000" class="s-main rv"><img src="assets/img/c-2020-piega.webp" srcset="assets/img/c-2020-piega-s.webp 800w, assets/img/c-2020-piega.webp 1440w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in piega con la Yamaha R3 numero 12, 2020" width="1440" height="1440" loading="lazy"><figcaption data-i18n="cap_c_2020_piega">Debutto · Yamaha R3</figcaption></figure><figure style="--ar:1.0000" class="s-side rv"><img src="assets/img/c-r3-azione-2x.webp" srcset="assets/img/c-r3-azione-2x.webp 1200w" sizes="(max-width:860px) 100vw, 66vw" alt="Marco in azione con la Yamaha R3, 2020" width="640" height="640" loading="lazy"><figcaption data-i18n="cap_c_r3_azione">Gruppo di testa</figcaption></figure></div>
       <div class="s-body">
         <div class="s-copy rv"><p class="s-lead cond it" data-i18n="z7l"><em>Debutto</em> sulle ruote alte.</p><p data-i18n="z7c">Il salto dalle MiniGP alla Yamaha R3 è immediato: giri veloci in gara, costantemente nel gruppo di testa e più volte vicino al podio.</p></div>
         <aside class="s-card rv"><dl><div><dt data-i18n="z7d0">Campionato</dt><dd data-i18n="z7v0">Yamaha R3 Cup</dd></div><div><dt data-i18n="z7d1">Gare</dt><dd data-i18n="z7v1">Giri veloci, gruppo di testa</dd></div></dl><div class="stats"><div><b>GV</b><span data-i18n="z7s0">Giri veloci</span></div></div></aside>
@@ -261,14 +266,32 @@
     <div><b class="cond it">400K+</b><span data-i18n="c27d">utenti della piattaforma FIM-MOTO.TV</span></div>
   </div>
   <p class="note rv" data-i18n="c27note">Il Mondiale 2027 parte l’8 maggio da Terenzano, in Italia. Fonti: FIM, Cycle News, dicembre 2026.</p>
-  <div class="places rv">
-    <figure class="pl tuta"><img src="assets/img/c-tuta-marko-s.webp" alt="Marco con la tuta: MARKO e il numero 12" width="800" height="1000" loading="lazy"><figcaption data-i18n="pl1">Tuta</figcaption></figure>
-    <figure class="pl moto"><img src="assets/img/c-ft-omt-s.webp" alt="La moto da Flat Track numero 12" width="720" height="960" loading="lazy"><figcaption data-i18n="pl2">Moto</figcaption></figure>
-    <figure class="pl casco"><img src="assets/img/c-gradara-casco-s.webp" alt="Marco con il casco" width="800" height="800" loading="lazy"><figcaption data-i18n="pl3">Casco</figcaption></figure>
-    <div class="pl soc"><b class="cond it">@markopaonessa12</b><strong class="cond it" data-i18n="pl4t">Post e storie in ogni gara</strong><small>Instagram · TikTok · Stories</small></div>
-    <figure class="pl padd"><img src="assets/img/c-civ2025-podio-s.webp" alt="Festa con la squadra sul podio" width="800" height="533" loading="lazy"><figcaption data-i18n="pl5">Paddock ed eventi</figcaption></figure>
+  <div class="cfg rv" id="cfg">
+    <div class="cfg-tabs" role="tablist" aria-label="Livelli di sponsorizzazione">
+      <button type="button" role="tab" data-l="1" aria-selected="false"><b>25%</b><span data-cfg="lv1">Supporter</span></button>
+      <button type="button" role="tab" data-l="2" aria-selected="false"><b>50%</b><span data-cfg="lv2">Partner</span></button>
+      <button type="button" role="tab" data-l="3" aria-selected="false"><b>75%</b><span data-cfg="lv3">Official partner</span></button>
+      <button type="button" role="tab" data-l="4" aria-selected="true"><b>100%</b><span data-cfg="lv4">Main sponsor</span></button>
+      <i class="cfg-bar" aria-hidden="true"></i>
+    </div>
+    <div class="cfg-stage">
+      <figure class="cfg-ph" style="--ar:.8"><img src="assets/img/c-tuta-marko.webp" alt="La tuta di Marco con il numero 12, vista di schiena" width="1440" height="1800" loading="lazy">
+        <i class="hs" data-min="1" style="left:24%;top:62%"></i><i class="hs" data-min="2" style="left:52%;top:90%"></i><i class="hs" data-min="3" style="left:62%;top:52%"></i><i class="hs" data-min="4" style="left:62%;top:30%"></i>
+        <figcaption><b data-cfg="pTuta">Tuta</b><span data-place="tuta"></span></figcaption></figure>
+      <figure class="cfg-ph" style="--ar:.75"><img src="assets/img/c-ft-omt.webp" alt="La moto da Flat Track numero 12" width="720" height="960" loading="lazy">
+        <i class="hs" data-min="2" style="left:32%;top:50%"></i><i class="hs" data-min="3" style="left:58%;top:47%"></i><i class="hs" data-min="4" style="left:38%;top:42%"></i>
+        <figcaption><b data-cfg="pMoto">Moto</b><span data-place="moto"></span></figcaption></figure>
+      <figure class="cfg-ph" style="--ar:1"><img src="assets/img/c-gradara-casco.webp" alt="Marco con il casco nel box" width="1440" height="1440" loading="lazy">
+        <i class="hs" data-min="3" style="left:58%;top:28%"></i><i class="hs" data-min="4" style="left:46%;top:20%"></i>
+        <figcaption><b data-cfg="pCasco">Casco</b><span data-place="casco"></span></figcaption></figure>
+    </div>
+    <div class="cfg-row">
+      <div class="cfg-cell"><small data-cfg="pSocial">Social</small><b data-place="social"></b><span>@markopaonessa12 · @marco.twelveee</span></div>
+      <div class="cfg-cell"><small data-cfg="pPaddock">Paddock ed eventi</small><b data-place="paddock"></b><span data-cfg="pPaddockS">Gare del calendario 2027</span></div>
+      <div class="cfg-cell cfg-sum"><small data-cfg="presence">Presenza</small><b class="cfg-pct">100%</b><a class="btn" href="#contatti" id="cfgCta" data-magnetic><span class="btn-t"><span data-cfg="want">Voglio questo livello</span></span><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div>
+    </div>
+    <p class="note" data-cfg="cfgNote">Le proposte sono indicative: ogni pacchetto si costruisce insieme al partner.</p>
   </div>
-  <div class="ctas rv" style="justify-content:flex-start"><a class="btn" href="#contatti"><span data-i18n="ctaPack">Chiedi un pacchetto su misura</span><span aria-hidden="true">→</span></a></div>
 </div></section>
 
 <section class="contact" id="contatti"><div class="wrap">
@@ -286,7 +309,7 @@
       <label for="f-n" data-i18n="fName">Nome</label><input id="f-n" name="name" type="text" required autocomplete="name">
       <label for="f-e" data-i18n="fEmail">Email</label><input id="f-e" name="email" type="email" required autocomplete="email">
       <label for="f-m" data-i18n="fMsg">Messaggio</label><textarea id="f-m" name="message" rows="6" required></textarea>
-      <button class="btn send" type="submit"><span data-i18n="fSend">Invia</span><span aria-hidden="true">→</span></button>
+      <button class="btn send" type="submit" data-magnetic><span class="btn-t"><span data-i18n="fSend">Invia</span></span><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
       <p class="f-status" id="fstatus" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -297,7 +320,7 @@
   <div class="wrap next-in">
     <div><span class="kicker" data-i18n="kNext">Stagione 2027</span>
       <h2 class="cond it"><span data-i18n="hNext1">Il prossimo passo,</span><br><span class="o" data-i18n="hNext2">facciamolo insieme</span></h2></div>
-    <div class="ctas"><a class="btn" href="#contatti"><span data-i18n="ctaSponsor">Diventa sponsor</span><span aria-hidden="true">→</span></a><a class="btn ghost line" href="mailto:marcopaonessa2006@gmail.com?subject=Sponsor%20MARKO12%202027"><span data-i18n="ctaWrite">Scrivici</span></a></div>
+    <div class="ctas"><a class="btn" href="#contatti" data-magnetic><span class="btn-t"><span data-i18n="ctaSponsor">Diventa sponsor</span></span><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a><a class="btn ghost line" href="mailto:marcopaonessa2006@gmail.com?subject=Sponsor%20MARKO12%202027" data-magnetic><span class="btn-t"><span data-i18n="ctaWrite">Scrivici</span></span><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div>
   </div>
 </section>
 </main>
@@ -307,7 +330,14 @@
   <span><b class="street ft">Profondo Sud</b> · © <span id="yr">2026</span> Marco Paonessa · MARKO12. <span data-i18n="credits">Foto: archivio del pilota, crediti dei fotografi dove indicati.</span></span>
 </div></footer>
 
+<div class="cursor" aria-hidden="true"></div>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
+<script src="assets/js/hero-gl.js" defer></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
