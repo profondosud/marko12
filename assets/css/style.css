@@ -535,3 +535,62 @@ html.has-cursor .cursor{opacity:1}
 .burger i{box-shadow:0 1px 6px rgba(0,0,0,.6)}
 .burger{background:rgba(10,10,11,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:50%}
 .nav.menu-open .burger{background:none}
+/* CTA finale v2: foto a tutta larghezza, titolo grande */
+.next{position:relative;background:#050505;padding:clamp(120px,14vw,220px) 0;overflow:hidden;isolation:isolate;border-top:1px solid var(--line)}
+.next-bar{display:none}
+.next-bg{position:absolute;inset:0;z-index:-1}
+.next-bg img{width:100%;height:120%;object-fit:cover;object-position:50% 35%;filter:grayscale(.35) brightness(.55)}
+.next-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 10%,rgba(5,5,5,.75) 45%,rgba(5,5,5,.2)),linear-gradient(0deg,#050505,transparent 35%),linear-gradient(180deg,#0a0a0b,transparent 30%)}
+.next-in{display:block}
+.next .kicker{color:var(--red)}
+.next h2{font-size:clamp(3.4rem,9vw,9rem);line-height:.86;color:var(--bone);margin-top:22px;max-width:11ch}
+.next h2 .o{-webkit-text-stroke:1.5px var(--bone);color:transparent}
+.next .ctas{margin-top:44px}
+.next .btn{background:var(--red)}
+.next .btn .btn-ic{background:rgba(0,0,0,.22)}
+.next .btn.ghost{background:rgba(255,255,255,.08);color:var(--bone)}
+@media (max-width:700px){.next-bg::after{background:linear-gradient(0deg,#050505 20%,rgba(5,5,5,.6))}}
+
+/* =====================================================================
+   PULIZIA v2.1 — un solo sfondo, rosso solo come accento, meno rumore
+   Regola colori: nero 70% · bianco osso 25% · rosso 5% (CTA, numeri chiave, linee)
+   ===================================================================== */
+body::after{display:none}
+.social,.contact{background:var(--ink)}
+.season,.early-r,.social,.sponsor,.contact,.next,footer{border-top:1px solid var(--line)}
+.s-bgyr,.profile .zip{display:none}
+.marquee span:nth-of-type(2n){color:var(--bone);-webkit-text-stroke:0;opacity:.35}
+.marquee b{background:none;color:var(--red);font:900 1.4rem var(--cond);padding:0;clip-path:none}
+/* stagioni: anno bianco, titolo pulito, meta in linea */
+.s-head{grid-template-columns:minmax(150px,auto) minmax(0,1fr) auto;align-items:center;padding-bottom:clamp(22px,2.6vw,34px);border-bottom:1px solid var(--line)}
+.s-year{color:var(--bone);font-size:clamp(4.6rem,9vw,8.4rem)}
+.s-title>.stag{background:none;color:var(--red);height:auto;padding:0;font:700 .72rem var(--sans);letter-spacing:.24em}
+.s-title h3{margin:10px 0 12px}
+.meta{gap:0}
+.meta .stag{background:none!important;box-shadow:none!important;height:auto;padding:0;color:var(--muted);font:600 .8rem/1.4 var(--sans);letter-spacing:.06em;text-transform:none}
+.meta .stag+.stag::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--line-2);margin:0 12px;vertical-align:middle}
+.meta .stag.hl{color:var(--bone);font-weight:700}
+.s-no{background:rgba(10,10,11,.7);backdrop-filter:blur(6px);color:var(--bone);font-size:.92rem;box-shadow:inset 3px 0 0 var(--red)}
+.s-lead em{color:var(--bone);border-bottom:3px solid var(--red)}
+.s-card .stats b{color:var(--bone)}
+/* gli inizi */
+.er-year{color:var(--bone)}
+.early-r .stag{background:none;color:var(--red);height:auto;padding:0;font:700 .72rem var(--sans);letter-spacing:.24em}
+.er-list b{color:var(--muted)}
+/* profilo: polaroid più composte */
+.profile .s-left{transform:rotate(-3deg)}
+.profile .s-right{transform:rotate(2.5deg)}
+.g-main::after{border-color:rgba(232,19,43,.7)}
+.facts b,.champ b,.rcard b{color:var(--bone)}
+.ricon{color:var(--muted)}
+/* sponsor */
+.pl.soc,.cfg-pct{background:none}
+.cfg-pct{color:var(--bone)!important}
+.cfg-tabs button[aria-selected="true"]{background:rgba(255,255,255,.04)}
+.cfg-ph figcaption span{color:var(--text)}
+/* titoli di sezione: stessa scala e stesso respiro ovunque */
+.h2{font-size:clamp(3rem,7vw,7rem)}
+.lead{color:var(--muted)}
+.manifesto{color:var(--bone)}
+.kicker{color:var(--red)}
+.why li{border-top-color:var(--line-2)}
