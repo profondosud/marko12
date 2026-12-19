@@ -943,3 +943,16 @@ body::after{display:none}
 .languages summary:focus-visible,.languages button:focus-visible{outline:2px solid white;outline-offset:1px}
 @media(max-width:1100px){.nav .languages{margin-left:auto}}
 @media(max-width:480px){.languages summary{padding:0 9px;gap:7px}.nav .languages .lang{right:-24px}}
+
+.profile .grid{row-gap:0;align-items:start}
+.profile .grid>.side{width:min(19vw,245px);margin:0;left:auto;right:auto}
+.profile .grid>.s-left{justify-self:start;margin-bottom:-2vw}
+.profile .grid>.s-right{justify-self:end;margin-top:-3vw}
+.profile .g-main{grid-column:1;grid-row:2;width:100%}
+.profile .g-main+div{grid-column:2;grid-row:2;padding-top:24px}
+@media(max-width:860px){
+ .profile .grid{grid-template-columns:1fr 1fr;column-gap:4vw}
+ .profile .grid>.side{width:100%;margin-bottom:-3vw}
+ .profile .g-main{grid-column:1/-1}
+ .profile .g-main+div{grid-column:1/-1;grid-row:3;padding-top:44px}
+}
