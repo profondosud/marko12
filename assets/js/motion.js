@@ -97,16 +97,6 @@
       .from('.podium-bar .ctas .btn', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out' }, '-=.85');
     /* hero: uscita in parallasse */
     gsap.to('.hero-in', { yPercent: -14, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    /* hero: zoom lento d'ingresso, parallasse morbida col mouse e con lo scroll */
-    gsap.fromTo('.hero picture', { scale: 1.10 }, { scale: 1.06, duration: 2.8, ease: 'power3.out' });
-    gsap.to('.hero picture', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    if (desk) {
-      const hx = gsap.quickTo('.hero picture img', 'x', { duration: 1.6, ease: 'power3.out' }), hy = gsap.quickTo('.hero picture img', 'y', { duration: 1.6, ease: 'power3.out' });
-      const lx = gsap.quickTo('.hero-in', 'x', { duration: 1.6, ease: 'power3.out' });
-      $('.hero').addEventListener('mousemove', e => { const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5; hx(nx * -26); hy(ny * -16); lx(nx * 12); });
-      $('.hero').addEventListener('mouseleave', () => { hx(0); hy(0); lx(0); });
-    }
-
     /* marquee che segue la velocità */
     $$('.marquee-track').forEach(track => {
       const loop = gsap.to(track, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
@@ -142,16 +132,6 @@
     const nav = $('#nav');
     ScrollTrigger.create({ start: 160, end: 'max', onUpdate: s => { if (!nav.classList.contains('menu-open')) nav.classList.toggle('hide', s.direction === 1); } });
 
-    if (desk) {
-      /* cursore */
-      const c = $('.cursor');
-      if (c) {
-        document.documentElement.classList.add('has-cursor');
-        const cx = gsap.quickTo(c, 'x', { duration: .3, ease: 'power3' }), cy = gsap.quickTo(c, 'y', { duration: .3, ease: 'power3' });
-        addEventListener('mousemove', e => { cx(e.clientX); cy(e.clientY); });
-        $$('a, button, .cfg-ph').forEach(el => { el.addEventListener('mouseenter', () => gsap.to(c, { scale: 4.2, duration: .35 })); el.addEventListener('mouseleave', () => gsap.to(c, { scale: 1, duration: .35 })); });
-      }
-    }
     return () => {};
   });
 
