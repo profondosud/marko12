@@ -704,7 +704,7 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-3px)}
 .s-champ{margin-left:auto;align-self:center;width:clamp(170px,18vw,260px);height:auto;opacity:.95;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
 @media (max-width:860px){.s-champ{margin:14px 0 0;width:180px}}
 .s-trio img[src*="c-2022-derapata"]{object-position:78% 60%}
-.s-trio img[src*="c-2022-ranch"]{object-position:center 18%!important}
+.s-trio img[src*="c-2022-ranch"]{object-position:center 38%!important}
 .s-trio img[src*="c-2022-sorriso"]{object-position:center 40%!important}
 
 /* ===== SCHEDA STAGIONE: impaginazione pulita ===== */
@@ -739,3 +739,9 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-3px)}
 /* 2026: la foto in piega è quadrata, le diamo più spazio per non tagliarla */
 @media (min-width:861px){.s-media:has(img[src*="c-2026-piega"]){--a:70%;--b:64%;aspect-ratio:1.5}}
 .s-media img[src*="c-2026-piega"]{object-position:40% 50%!important}
+/* 2022: loghi Mondiale Flat Track + VR46 */
+.s-head:has(.s-logos){grid-template-columns:auto minmax(0,1fr) auto}
+.s-logos{display:flex;align-items:center;gap:clamp(14px,1.6vw,24px);align-self:end}
+.s-logos .s-champ{width:clamp(150px,13vw,210px);margin:0}
+.s-logos .s-vr{height:clamp(40px,3.6vw,56px);width:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+@media (max-width:860px){.s-head:has(.s-logos){grid-template-columns:1fr}.s-logos{margin-top:10px}.s-logos .s-champ{width:150px}.s-logos .s-vr{height:40px}}
