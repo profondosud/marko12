@@ -80,7 +80,7 @@
     window.__lenis = lenis;
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
-      const t = $(id); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { offset: -70, duration: 1.4 });
+      const t = $(id); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { offset: -70, duration: .95 });
     }));
     const obs = new MutationObserver(() => document.body.classList.contains('lock') ? lenis.stop() : lenis.start());
     obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -92,14 +92,14 @@
 
     /* hero: entrata */
     const tl = gsap.timeline({ delay: document.getElementById('intro')?.classList.contains('out') ? .2 : 3.1 });
-    tl.from('.hero .h-ss', { yPercent: 30, opacity: 0, duration: 1.4, ease: 'expo.out' })
+    tl.from('.hero .h-ss, .hero .rider', { y: 22, opacity: 0, stagger: .08, duration: 1.05, ease: 'expo.out' })
       .from('.hero .claim', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out' }, '-=1')
       .from('.hero .ctas .btn', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out' }, '-=.85')
       .from('.hero-meta > *', { y: 16, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out' }, '-=.7');
     /* hero: uscita in parallasse */
-    gsap.to('.hero-in', { yPercent: -28, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero-in', { yPercent: -14, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     /* hero: zoom lento d'ingresso, parallasse morbida col mouse e con lo scroll */
-    gsap.fromTo('.hero picture', { scale: 1.18 }, { scale: 1.06, duration: 2.8, ease: 'power3.out' });
+    gsap.fromTo('.hero picture', { scale: 1.10 }, { scale: 1.06, duration: 2.8, ease: 'power3.out' });
     gsap.to('.hero picture', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     if (desk) {
       const hx = gsap.quickTo('.hero picture img', 'x', { duration: 1.6, ease: 'power3.out' }), hy = gsap.quickTo('.hero picture img', 'y', { duration: 1.6, ease: 'power3.out' });
@@ -117,13 +117,13 @@
     /* titoli grandi: le righe salgono (senza toccare i testi tradotti) */
     $$('.h2, .t-year, .next h2').forEach(el => {
       const parts = [...el.children].filter(c => c.tagName !== 'BR');
-      gsap.from(parts.length ? parts : el, { yPercent: 60, opacity: 0, rotate: 2, duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      gsap.from(parts.length ? parts : el, { yPercent: 60, opacity: 0, rotate: 0, duration: .85, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
     });
 
     /* foto: tendina + parallasse interna */
     $$('.s-media figure, .s-trio figure, .g-photo, .early-ph figure, .cfg-ph').forEach(box => {
       const img = box.querySelector('img'); if (!img) return;
-      gsap.fromTo(box, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: { trigger: box, start: 'top 88%', once: true } });
+      gsap.fromTo(box, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .88, ease: 'power3.out', scrollTrigger: { trigger: box, start: 'top 88%', once: true } });
       if (!box.classList.contains('cfg-ph')) gsap.fromTo(img, { yPercent: -3.5 }, { yPercent: 3.5, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
