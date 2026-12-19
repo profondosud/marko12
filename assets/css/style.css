@@ -948,3 +948,18 @@ body::after{display:none}
  .profile .g-main{grid-column:1/-1}
  .profile .g-main+div{grid-column:1/-1;grid-row:3;padding-top:44px}
 }
+
+/* Stagione 2027 – leggibilità delle azioni */
+#insieme .ctas{gap:14px}
+#insieme .btn{
+ font:700 1rem/1.3 var(--sans);letter-spacing:.015em;text-transform:none;
+ padding:12px 26px;min-height:58px;gap:18px;text-align:left
+}
+#insieme .btn-t>span{font:inherit;letter-spacing:inherit}
+#insieme .btn:not(.ghost){background:#cc0925;color:white}
+#insieme .btn:not(.ghost):hover{background:#b60720}
+#insieme .btn-ic{border:0;padding:0;width:22px;transform:none}
+@media(max-width:700px){
+ #insieme .ctas{display:grid;grid-template-columns:1fr;width:100%;max-width:380px;gap:12px}
+ #insieme .btn{width:100%;padding:12px 23px;min-height:54px}
+}
