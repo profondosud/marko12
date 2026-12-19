@@ -1103,3 +1103,6 @@ html.intro-on body::after{display:none!important}
 .hero picture{top:0!important;height:100%!important}
 /* lightbox chiusa: davvero assente */
 .lightbox[hidden]{display:none!important}
+/* campo anti-spam del modulo: fuori dal flusso, nessuno sbordamento */
+input.sr{left:0;top:0;opacity:0;pointer-events:none}
+form#cform{position:relative}
