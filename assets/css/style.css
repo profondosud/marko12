@@ -516,3 +516,10 @@ html.has-cursor .cursor{opacity:1}
 @media (max-width:700px){.t-bg{margin-top:-28vw;width:92vw}}
 .btn.ghost{box-shadow:none;background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
 .next .btn.ghost{box-shadow:none;background:rgba(0,0,0,.18)}
+/* logo MARKO12 nella barra: molto più grande */
+.nav .wrap{height:128px}
+.nav .logo img{height:104px}
+.nav.solid .wrap{height:96px}
+.nav.solid .logo img{height:78px}
+.nav .logo img{filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+@media (max-width:700px){.nav .wrap,.nav.solid .wrap{height:84px}.nav .logo img{height:66px}.nav.solid .logo img{height:58px}}
