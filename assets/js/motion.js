@@ -144,12 +144,6 @@
     ScrollTrigger.create({ start: 160, end: 'max', onUpdate: s => { if (!nav.classList.contains('menu-open')) nav.classList.toggle('hide', s.direction === 1); } });
 
     if (desk) {
-      /* bottoni magnetici */
-      $$('[data-magnetic]').forEach(b => {
-        const xTo = gsap.quickTo(b, 'x', { duration: .7, ease: 'elastic.out(1,.45)' }), yTo = gsap.quickTo(b, 'y', { duration: .7, ease: 'elastic.out(1,.45)' });
-        b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .25); yTo((e.clientY - r.top - r.height / 2) * .35); });
-        b.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
-      });
       /* cursore */
       const c = $('.cursor');
       if (c) {
