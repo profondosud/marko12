@@ -29,7 +29,7 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(); });
   let seen = false;
   try { seen = sessionStorage.getItem('m12-intro') === '1'; } catch (e) {}
-  if (seen || reduce) $('#intro').classList.add('out'); else playIntro();
+  if (seen || reduce || location.hash) $('#intro').classList.add('out'); else playIntro();
   window.M12Intro = { play: playIntro };
 
   /* ---------- Nav ---------- */
@@ -42,13 +42,16 @@
     menu.classList.toggle('open', open);
     menu.setAttribute('aria-hidden', !open);
     nav.classList.toggle('menu-open', open);
+    nav.classList.remove('hide');
+    $('#main').inert = open;
+    if (!open && menu.contains(document.activeElement)) burger.focus({preventScroll:true});
     document.body.classList.toggle('lock', open);
   };
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   $('.logo').addEventListener('click', e => { e.preventDefault(); setMenu(false); scrollTo({ top: 0 }); if (!reduce) playIntro(); });
 
-  const links = $$('#menu ul a');
+  const links = $('#menu ul a, .quick a');
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
