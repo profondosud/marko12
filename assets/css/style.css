@@ -990,16 +990,6 @@ body::after{display:none}
 .nav.hide:not(.menu-open):not(:focus-within){transform:translateY(calc(-100% - 34px))}
 @media(max-width:350px){.nav .logo img,.nav.solid .logo img{width:33vw}.nav .wrap{padding-inline:5px}}
 
-/* Yamaha R3 Cup 2020 */
-.s-media:has(img[src$="/c-2020-piega.webp"]){gap:0;--fade-left:to left;--fade-right:to right}
-.s-media:has(img[src$="/c-2020-piega.webp"]) figure::after{
- background:linear-gradient(0deg,#070709bb,transparent 36%);
-}
-.s-media:has(img[src$="/c-2020-piega.webp"]) .s-main{--edge-dir:var(--fade-left)}
-.s-media:has(img[src$="/c-2020-piega.webp"]) .s-side{--edge-dir:var(--fade-right)}
-@media(max-width:860px){
- .s-media:has(img[src$="/c-2020-piega.webp"]){--fade-left:to top;--fade-right:to bottom}
-}
 #cform .btn.send{
  display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 28px;
  min-height:58px;background:#c90925;color:#fff;text-transform:none;
@@ -1035,22 +1025,6 @@ body::after{display:none}
 @media(max-width:700px){
  #insieme .ctas{display:grid;grid-template-columns:1fr;gap:12px;width:100%;max-width:380px}
  #insieme .btn,#insieme .btn.ghost{width:100%;justify-content:space-between;font-size:16px;min-height:54px;padding-inline:24px}
-}
-
-/* Dissolvenza R3 */
-.s-media:has(img[src$="/c-2020-piega.webp"]) .s-side{
- margin-left:-8%;mask-image:linear-gradient(to right,transparent,#0001 2%,#0004 5%,#000a 9%,#000e 12%,#000 15%);
-}
-.s-media:has(img[src$="/c-2020-piega.webp"]) .s-side figcaption{left:18%}
-.s-media:has(img[src$="/c-2020-piega.webp"])::after{
- content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
- background:linear-gradient(90deg,transparent 35%,#0707090d 40%,#07070942 46%,#07070966 50%,#07070942 54%,#0707090d 60%,transparent 65%)
-}
-@media(max-width:860px){
- .s-media:has(img[src$="/c-2020-piega.webp"]) .s-side{margin: -6% 0 0;mask-image:linear-gradient(transparent,#000 6%)}
- .s-media:has(img[src$="/c-2020-piega.webp"]) .s-main figcaption{bottom:10%}
- .s-media:has(img[src$="/c-2020-piega.webp"]) .s-side figcaption{left:12px}
- .s-media:has(img[src$="/c-2020-piega.webp"])::after{background:linear-gradient(transparent 44%,#07070980 50%,transparent 56%)}
 }
 
 #anno-2023 .season-brand{
