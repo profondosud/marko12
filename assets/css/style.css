@@ -1052,3 +1052,28 @@ body::after{display:none}
  .s-media:has(img[src$="/c-2020-piega.webp"]) .s-side figcaption{left:12px}
  .s-media:has(img[src$="/c-2020-piega.webp"])::after{background:linear-gradient(transparent 44%,#07070980 50%,transparent 56%)}
 }
+
+#anno-2023 .season-brand{
+ background:#f7f6f1;padding:10px 19px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+ width:clamp(115px,11vw,168px)!important;height:clamp(115px,11vw,168px);max-height:none!important;
+}
+.hero h1.rider{letter-spacing:-.018em;line-height:1.04}
+.hero .rider span{color:#0a0a0c;-webkit-text-stroke:clamp(1.3px,.17vw,3px) #fff;paint-order:stroke fill}
+.hero .rider em{color:#ff1532;text-shadow:0 2px 12px #000b}
+.hero .claim{font:italic 800 clamp(1.35rem,2.25vw,2.8rem)/1.14 var(--cond);letter-spacing:.1em;color:#f5f4f1}
+.hero .podium-bar{gap:clamp(22px,2.6vw,42px)}
+.hero .ctas .btn{font:700 clamp(.87rem,1.12vw,1.15rem)/1.2 var(--sans);text-transform:none;letter-spacing:0;gap:14px;padding:10px 22px}
+.hero .btn .btn-ic{border:0;width:22px;padding:0}
+@media(min-width:861px){
+ .hero h1.rider{font-size:10.8vw;scale:.86 1;transform-origin:left center}
+ .hero .podium-bar{margin-top:16px}
+ .hero-shade:before{mask-image:linear-gradient(180deg,black 24%,transparent 42% 72%,black 90%)}
+ .hero-shade{background:linear-gradient(90deg,#080809 43%,#080809ed 50%,transparent 68%),linear-gradient(0deg,#080809,transparent 28%)}
+ .hero .ctas{gap:10px}
+}
+@media(max-width:860px){
+ #anno-2023 .season-brand{height:92px;width:104px!important;padding:6px 12px}
+ .hero h1.rider{font-size:14.5vw}
+ .hero .claim{font-size:clamp(1.05rem,4.7vw,1.8rem);letter-spacing:.065em}
+ .hero .ctas .btn{font-size:.84rem;padding:8px 14px;gap:4px}
+}
