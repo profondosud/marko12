@@ -34,10 +34,10 @@
     $$('[data-place]', cfg).forEach(n => { const v = D[n.dataset.place][level - 1]; n.textContent = v; n.classList.toggle('off', OFF.test(v)); });
     // Each column uses one placement per tier. Zero means no placement.
     const placements = { tuta: [1,1,4,4], moto: [0,2,3,4], casco: [0,0,3,4] };
-    $('.cfg-ph', cfg).forEach(card => {
+    cfg.querySelectorAll('.cfg-ph').forEach(card => {
       const key = $('[data-place]', card).dataset.place;
       const selected = placements[key][level - 1];
-      $('.hs', card).forEach(h => h.classList.toggle('on', +h.dataset.min === selected));
+      card.querySelectorAll('.hs').forEach(h => h.classList.toggle('on', +h.dataset.min === selected));
     });
     $$('.cfg-tabs button', cfg).forEach(b => b.setAttribute('aria-selected', +b.dataset.l === level));
     $('.cfg-bar', cfg).style.transform = `translateX(${(level - 1) * 100}%)`;
