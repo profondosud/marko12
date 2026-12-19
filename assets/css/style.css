@@ -986,3 +986,6 @@ body::after{display:none}
 .cfg-ph figcaption span{letter-spacing:.07em;text-shadow:0 1px 5px #000}
 .cfg-ph .hs{width:13px;height:13px;margin:-6.5px;border:2px solid white}
 #cfg{scroll-margin-top:94px}
+
+.nav.hide:not(.menu-open):not(:focus-within){transform:translateY(calc(-100% - 34px))}
+@media(max-width:350px){.nav .logo img,.nav.solid .logo img{width:33vw}.nav .wrap{padding-inline:5px}}
