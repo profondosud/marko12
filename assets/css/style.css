@@ -990,31 +990,6 @@ body::after{display:none}
 .nav.hide:not(.menu-open):not(:focus-within){transform:translateY(calc(-100% - 34px))}
 @media(max-width:350px){.nav .logo img,.nav.solid .logo img{width:33vw}.nav .wrap{padding-inline:5px}}
 
-/* Azioni finali */
-#insieme .ctas{display:flex;flex-wrap:wrap;gap:12px}
-#insieme .btn{
- --edge:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
- display:grid;grid-template-columns:1fr 54px;gap:12px;padding:0 6px 0 27px;
- min-height:58px;min-width:212px;font:800 .91rem/1.2 var(--sans);
- letter-spacing:.045em;text-transform:uppercase;white-space:normal;
-}
-#insieme .btn:not(.ghost){background:#da0926}
-#insieme .btn.ghost{background:#f4f3ef;color:#101013}
-#insieme .btn.ghost:before{display:none}
-#insieme .btn-ic{height:100%;width:100%;border:0;border-left:1px solid #ffffff50;transform:skewX(-11deg);background:#0002;border-radius:0}
-#insieme .ghost .btn-ic{background:#0000000d;border-color:#0003;color:inherit}
-#insieme .btn-ic svg{transform:skewX(11deg);transition:transform .22s}
-#insieme .btn-ic path{stroke-width:2.3}
-@media(hover:hover){
- #insieme .btn:not(.ghost):hover{background:#b7051d}
- #insieme .btn.ghost:hover{background:white}
- #insieme .btn:hover .btn-ic svg{transform:skewX(11deg) translateX(4px)}
-}
-@media(max-width:700px){
- #insieme .ctas{display:grid;grid-template-columns:1fr;gap:10px}
- #insieme .btn{min-width:0;width:100%;min-height:54px;font-size:.86rem}
-}
-
 /* Yamaha R3 Cup 2020 */
 .s-media:has(img[src$="/c-2020-piega.webp"]){gap:0;--fade-left:to left;--fade-right:to right}
 .s-media:has(img[src$="/c-2020-piega.webp"]) figure::after{
@@ -1033,3 +1008,31 @@ body::after{display:none}
 #cform .send .btn-t,#cform .send .btn-t>span{font:inherit;letter-spacing:inherit;text-transform:none}
 #cform .send:hover{background:#ad061f}
 #cform .send .btn-ic{transform:none;width:26px;border:0;padding:0}
+
+/* Partnership */
+#insieme .ctas{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+#insieme .btn,#insieme .btn.ghost{
+ clip-path:none;isolation:isolate;border-radius:0;background:transparent;
+ box-shadow:none;overflow:visible;display:inline-flex;justify-content:center;
+ padding:0 29px;min-height:56px;gap:20px;letter-spacing:0;
+ font:700 17px/1.2 var(--sans);text-transform:none;color:#fff;
+}
+#insieme .btn::before,#insieme .btn.ghost::before{
+ content:"";display:block;position:absolute;inset:0 4px;z-index:-1;
+ transform:skewX(-9deg);clip-path:none;border-radius:5px;
+ background:#d80a28;transition:background .22s,border-color .22s;
+}
+#insieme .btn.ghost::before{background:#0b0c10d9;border:1.5px solid #ffffffae}
+#insieme .btn .btn-ic{width:24px;height:24px;transform:none;border:0;background:none;color:inherit;padding:0}
+#insieme .btn .btn-ic svg{width:24px;height:24px;transition:translate .22s}
+#insieme .btn .btn-ic path{stroke-width:2}
+#insieme .btn:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(hover:hover){
+ #insieme .btn:hover:before{background:#ee1031}
+ #insieme .btn.ghost:hover:before{background:#28292d;border-color:white}
+ #insieme .btn:hover .btn-ic svg{transform:none;translate:3px 0}
+}
+@media(max-width:700px){
+ #insieme .ctas{display:grid;grid-template-columns:1fr;gap:12px;width:100%;max-width:380px}
+ #insieme .btn,#insieme .btn.ghost{width:100%;justify-content:space-between;font-size:16px;min-height:54px;padding-inline:24px}
+}
