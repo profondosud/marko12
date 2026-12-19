@@ -1106,3 +1106,8 @@ html.intro-on body::after{display:none!important}
 /* campo anti-spam del modulo: fuori dal flusso, nessuno sbordamento */
 input.sr{left:0;top:0;opacity:0;pointer-events:none}
 form#cform{position:relative}
+.profile .h2 .street{margin-right:.3em}
+/* titolo Gagliano: su più righe niente puntino a fine riga */
+.profile .h2 .nw{display:block;white-space:nowrap}
+.profile .h2 .dot{display:none}
+.profile .h2 .sub{display:block}
