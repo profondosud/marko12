@@ -97,7 +97,15 @@
       .from('.hero-meta > *', { y: 16, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out' }, '-=.7');
     /* hero: uscita in parallasse */
     gsap.to('.hero-in', { yPercent: -28, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero picture img', { yPercent: 12, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    /* hero: zoom lento d'ingresso, parallasse morbida col mouse e con lo scroll */
+    gsap.fromTo('.hero picture', { scale: 1.18 }, { scale: 1.06, duration: 2.8, ease: 'power3.out' });
+    gsap.to('.hero picture', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    if (desk) {
+      const hx = gsap.quickTo('.hero picture img', 'x', { duration: 1.6, ease: 'power3.out' }), hy = gsap.quickTo('.hero picture img', 'y', { duration: 1.6, ease: 'power3.out' });
+      const lx = gsap.quickTo('.hero-in', 'x', { duration: 1.6, ease: 'power3.out' });
+      $('.hero').addEventListener('mousemove', e => { const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5; hx(nx * -26); hy(ny * -16); lx(nx * 12); });
+      $('.hero').addEventListener('mouseleave', () => { hx(0); hy(0); lx(0); });
+    }
 
     /* marquee che segue la velocità */
     $$('.marquee-track').forEach(track => {
