@@ -51,7 +51,7 @@
   $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   $('.logo').addEventListener('click', e => { e.preventDefault(); setMenu(false); scrollTo({ top: 0 }); if (!reduce) playIntro(); });
 
-  const links = $('#menu ul a, .quick a');
+  const links = $$('#menu ul a, .quick a');
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
@@ -85,12 +85,12 @@
     const d = { name: form.name.value, email: form.email.value, message: form.message.value, _subject: 'Sito MARKO12 – nuovo messaggio' };
     st.textContent = M[1];
     try {
-      const r = await fetch('https://formsubmit.co/ajax/marcopaonessa2006@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
+      const r = await fetch('https://formsubmit.co/ajax/ssh12work@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
       if (!r.ok) throw 0;
       st.textContent = M[2]; form.reset();
     } catch (err) {
       st.textContent = M[3];
-      location.href = 'mailto:marcopaonessa2006@gmail.com?subject=' + encodeURIComponent(d._subject) + '&body=' + encodeURIComponent(d.message + '\n\n' + d.name + ' – ' + d.email);
+      location.href = 'mailto:ssh12work@gmail.com?subject=' + encodeURIComponent(d._subject) + '&body=' + encodeURIComponent(d.message + '\n\n' + d.name + ' – ' + d.email);
     }
   });
 
