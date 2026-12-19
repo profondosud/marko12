@@ -92,10 +92,9 @@
 
     /* hero: entrata */
     const tl = gsap.timeline({ delay: document.getElementById('intro')?.classList.contains('out') ? .2 : 3.1 });
-    tl.from('.hero .h-ss, .hero .rider', { y: 22, opacity: 0, stagger: .08, duration: 1.05, ease: 'expo.out' })
-      .from('.hero .claim', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out' }, '-=1')
-      .from('.hero .ctas .btn', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out' }, '-=.85')
-      .from('.hero-meta > *', { y: 16, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out' }, '-=.7');
+    tl.from('.hero .rider', { y: 22, opacity: 0, stagger: .08, duration: 1.05, ease: 'expo.out' })
+      .from('.podium-bar .claim', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out' }, '-=1')
+      .from('.podium-bar .ctas .btn', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out' }, '-=.85');
     /* hero: uscita in parallasse */
     gsap.to('.hero-in', { yPercent: -14, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     /* hero: zoom lento d'ingresso, parallasse morbida col mouse e con lo scroll */
