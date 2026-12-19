@@ -124,7 +124,7 @@
     $$('.s-media figure, .s-trio figure, .g-photo, .early-ph figure, .cfg-ph').forEach(box => {
       const img = box.querySelector('img'); if (!img) return;
       gsap.fromTo(box, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .88, ease: 'power3.out', scrollTrigger: { trigger: box, start: 'top 88%', once: true } });
-      if (!box.classList.contains('cfg-ph')) gsap.fromTo(img, { yPercent: -3.5 }, { yPercent: 3.5, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
+      if (!box.closest('.s-media, .s-trio, .cfg-ph')) gsap.fromTo(img, { yPercent: -3.5 }, { yPercent: 3.5, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
     /* anni giganti e 88100 in parallasse */
