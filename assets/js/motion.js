@@ -124,8 +124,12 @@
     gsap.to('.hero-in', { yPercent: -14, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     /* marquee che segue la velocità */
     $$('.marquee-track').forEach(track => {
-      const loop = gsap.to(track, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
-      ScrollTrigger.create({ onUpdate: s => { const v = Math.abs(s.getVelocity()) / 250; gsap.to(loop, { timeScale: (s.direction || 1) * Math.max(1, Math.min(v, 6)), duration: .4, overwrite: true }); } });
+      const loop = gsap.to(track, { xPercent: -50, duration: 38, ease: 'none', repeat: -1, force3D: true });
+      let lastTs = 1;
+      ScrollTrigger.create({ trigger: track.closest('.marquee') || track, start: 'top bottom', end: 'bottom top',
+        onToggle: s => s.isActive ? loop.play() : loop.pause(),
+        onUpdate: s => { const v = Math.abs(s.getVelocity()) / 250; const ts = Math.round((s.direction || 1) * Math.max(1, Math.min(v, 6)) * 2) / 2;
+          if (ts !== lastTs) { lastTs = ts; gsap.to(loop, { timeScale: ts, duration: .4, overwrite: true }); } } });
     });
 
     /* titoli grandi: le righe salgono (senza toccare i testi tradotti) */
@@ -134,14 +138,17 @@
       gsap.from(parts.length ? parts : el, { yPercent: 60, opacity: 0, rotate: 0, duration: .85, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
     });
 
+    /* parallassi solo su desktop: su telefono e tablet restano solo le entrate */
+    const FX = matchMedia('(min-width:901px) and (hover:hover)').matches;
     /* foto: tendina + parallasse interna */
     $$('.s-media figure, .s-trio figure, .g-photo, .early-ph figure, .cfg-ph').forEach(box => {
       const img = box.querySelector('img'); if (!img) return;
       gsap.fromTo(box, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .88, ease: 'power3.out', scrollTrigger: { trigger: box, start: 'top 88%', once: true } });
-      if (!box.closest('.s-media, .s-trio, .cfg-ph')) gsap.fromTo(img, { yPercent: -3.5 }, { yPercent: 3.5, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
+      if (FX && !box.closest('.s-media, .s-trio, .cfg-ph')) gsap.fromTo(img, { yPercent: -3.5 }, { yPercent: 3.5, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
     /* anni giganti e 88100 in parallasse */
+    if (FX) {
     $$('.s-bgyr').forEach(y => gsap.fromTo(y, { yPercent: 25 }, { yPercent: -25, ease: 'none', scrollTrigger: { trigger: y.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
     gsap.fromTo('.profile .zip', { yPercent: 20 }, { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.profile', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.profile .s-left', { y: 12 }, { y: -12, ease: 'none', scrollTrigger: { trigger: '.profile', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -152,6 +159,7 @@
 
     /* telefono instagram */
     gsap.fromTo('.phone', { rotate: -6, y: 60 }, { rotate: 3, y: -40, ease: 'none', scrollTrigger: { trigger: '.social', start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
 
     /* navbar che si nasconde scendendo */
     const nav = $('#nav');

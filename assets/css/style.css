@@ -1086,3 +1086,16 @@ body::after{display:none}
 .powered:hover{opacity:1;color:var(--bone)}
 footer .wrap{flex-wrap:wrap}
 @media (max-width:700px){.powered{margin-top:6px}}
+/* === performance === */
+body::after{inset:0!important;animation:none!important;transform:none!important;background-image:url("../img/grain.png")!important;background-size:180px 180px!important;opacity:.035!important}
+@media (max-width:900px),(hover:none){body::after{display:none!important}}
+.btn.ghost,.next .btn.ghost{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#111216e6!important}
+.s-no{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(10,10,11,.86)!important}
+.burger{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(10,10,11,.6)!important}
+.marquee-track.paused{animation-play-state:paused}
+/* intro davvero a tutto schermo: sotto non si vede niente */
+.intro{inset:-2px!important;min-height:calc(100lvh + 4px);height:auto}
+html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:none}
+html.intro-on body > :not(.intro):not(script):not(style){visibility:hidden!important}
+html.intro-on body::after{display:none!important}
+@media (max-width:700px){.ss-wrap{width:94vw}}

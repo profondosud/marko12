@@ -16,12 +16,14 @@
     if (!intro || intro.classList.contains('out')) return;
     clearTimeout(introTimer);
     intro.classList.add('out');
+    document.documentElement.classList.remove('intro-on');
     document.body.classList.remove('lock');
     try { sessionStorage.setItem('m12-intro', '1'); } catch (e) {}
   };
   const playIntro = () => {
     const fresh = document.createRange().createContextualFragment(tpl).firstElementChild;
-    $('#intro').replaceWith(fresh);           /* new node = animations restart */
+    $('#intro').replaceWith(fresh);
+    document.documentElement.classList.add('intro-on');           /* new node = animations restart */
     document.body.classList.add('lock');
     fresh.querySelector('#skipIntro').addEventListener('click', endIntro);
     clearTimeout(introTimer); introTimer = setTimeout(endIntro, 3200);
@@ -29,7 +31,7 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(); });
   let seen = false;
   try { seen = sessionStorage.getItem('m12-intro') === '1'; } catch (e) {}
-  if (seen || reduce || location.hash) $('#intro').classList.add('out'); else playIntro();
+  if (seen || reduce || location.hash) { $('#intro').classList.add('out'); document.documentElement.classList.remove('intro-on'); } else playIntro();
   window.M12Intro = { play: playIntro };
 
   /* ---------- Nav ---------- */
