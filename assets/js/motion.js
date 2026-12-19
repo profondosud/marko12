@@ -130,8 +130,8 @@
     /* anni giganti e 88100 in parallasse */
     $$('.s-bgyr').forEach(y => gsap.fromTo(y, { yPercent: 25 }, { yPercent: -25, ease: 'none', scrollTrigger: { trigger: y.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
     gsap.fromTo('.profile .zip', { yPercent: 20 }, { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.profile', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.profile .s-left', { y: 80 }, { y: -80, ease: 'none', scrollTrigger: { trigger: '.profile', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.profile .s-right', { y: -40 }, { y: 100, ease: 'none', scrollTrigger: { trigger: '.profile', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.profile .s-left', { y: 12 }, { y: -12, ease: 'none', scrollTrigger: { trigger: '.profile', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.profile .s-right', { y: -10 }, { y: 10, ease: 'none', scrollTrigger: { trigger: '.profile', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     /* sipario: si apre arrivando, la foto respira con lo scroll */
     gsap.fromTo('.t-bg img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.teaser27', start: 'top bottom', end: 'bottom top', scrub: true } });
