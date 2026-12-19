@@ -1028,8 +1028,8 @@ body::after{display:none}
 }
 
 #anno-2023 .season-brand{
- background:#f7f6f1;padding:10px 19px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
- width:clamp(115px,11vw,168px)!important;height:clamp(115px,11vw,168px);max-height:none!important;
+ background:transparent;padding:0;clip-path:none;filter:url(#cup-white);
+ width:clamp(110px,10vw,148px)!important;height:auto;max-height:none!important;
 }
 .hero h1.rider{letter-spacing:-.018em;line-height:1.04}
 .hero .rider span{color:#0a0a0c;-webkit-text-stroke:clamp(1.3px,.17vw,3px) #fff;paint-order:stroke fill}
@@ -1046,7 +1046,7 @@ body::after{display:none}
  .hero .ctas{gap:10px}
 }
 @media(max-width:860px){
- #anno-2023 .season-brand{height:92px;width:104px!important;padding:6px 12px}
+ #anno-2023 .season-brand{height:auto;width:88px!important;padding:0}
  .hero h1.rider{font-size:14.5vw}
  .hero .claim{font-size:clamp(1.05rem,4.7vw,1.8rem);letter-spacing:.065em}
  .hero .ctas .btn{font-size:.84rem;padding:8px 14px;gap:4px}
