@@ -814,3 +814,36 @@ body::after{display:none}
  .btn .btn-ic,.next .btn .btn-ic{width:21px;padding-left:0;border:none}
  .btn-ic svg{width:19px}
 }
+
+/* Podio e selettore lingua */
+.nav .wrap{gap:clamp(8px,2vw,34px)}
+.nav .lang{display:flex;flex:none}
+.nav .lang button{min-width:40px;height:44px;padding:0 6px;font-size:1rem}
+.nav .quick{gap:2vw}
+.nav:not(.solid):not(.menu-open){background:linear-gradient(#050507cc,transparent)!important}
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:start;height:91svh;min-height:540px;padding-top:80px;background:#080809}
+.hero picture{left:auto;width:57%;top:clamp(48px,5vw,80px);height:calc(100% - clamp(48px,5vw,80px))}
+.hero picture img{inset:0;width:100%;height:100%;object-position:center top}
+.hero-shade{background:linear-gradient(90deg,#080809 43%,#080809ce 49%,transparent 68%),linear-gradient(0deg,#080809,transparent 28%)}
+.hero-shade:before{content:"";position:absolute;inset:0 auto 0 0;width:46%;background:#080809;transform:skewX(-11deg);border-right:9px solid #e30b25;box-shadow:12px 0 #09090ba6,16px 0 #e30b2577}
+.hero-in,.hero .podium-bar{position:relative;z-index:2;margin:0;padding:0 0 0 5vw;align-items:start;background:none}
+.hero h1.rider{text-align:left;font-size:9.1vw;text-shadow:0 3px 18px #0006}
+.rider span{color:transparent;-webkit-text-stroke:max(1px,.12vw) white}
+.hero .podium-bar{flex-direction:column;gap:26px;margin-top:24px}
+.hero .claim{font-size:clamp(1rem,1.55vw,2rem);letter-spacing:.16em}
+.hero .ctas{justify-content:start;margin:0}
+@media(max-width:1100px){.nav .quick{display:none}.nav .lang{margin-left:auto}}
+@media(max-width:860px){
+ .hero{justify-content:end;padding-bottom:32px;height:94svh;min-height:590px}
+ .hero picture{width:100%;top:42px;height:calc(100% - 42px)}
+ .hero-shade{background:linear-gradient(0deg,#080809 4%,#080809dd 22%,transparent 55%)}
+ .hero-shade:before{inset:auto auto 0 -18px;width:20px;height:28%;border-width:5px}
+ .hero h1.rider{font-size:14vw}
+ .hero-in,.hero .podium-bar{padding-inline:6vw}
+ .hero .podium-bar{gap:16px;margin-top:15px}
+ .hero .claim{font-size:clamp(.94rem,3.8vw,1.3rem);letter-spacing:.09em}
+ .nav .wrap{padding-inline:12px;gap:5px}
+ .nav .lang button{min-width:37px}
+ .nav .logo img,.nav.solid .logo img{height:min(16vw,62px)}
+ .nav .burger{width:50px}
+}
