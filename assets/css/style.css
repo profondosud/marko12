@@ -989,3 +989,28 @@ body::after{display:none}
 
 .nav.hide:not(.menu-open):not(:focus-within){transform:translateY(calc(-100% - 34px))}
 @media(max-width:350px){.nav .logo img,.nav.solid .logo img{width:33vw}.nav .wrap{padding-inline:5px}}
+
+/* Azioni finali */
+#insieme .ctas{display:flex;flex-wrap:wrap;gap:12px}
+#insieme .btn{
+ --edge:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+ display:grid;grid-template-columns:1fr 54px;gap:12px;padding:0 6px 0 27px;
+ min-height:58px;min-width:212px;font:800 .91rem/1.2 var(--sans);
+ letter-spacing:.045em;text-transform:uppercase;white-space:normal;
+}
+#insieme .btn:not(.ghost){background:#da0926}
+#insieme .btn.ghost{background:#f4f3ef;color:#101013}
+#insieme .btn.ghost:before{display:none}
+#insieme .btn-ic{height:100%;width:100%;border:0;border-left:1px solid #ffffff50;transform:skewX(-11deg);background:#0002;border-radius:0}
+#insieme .ghost .btn-ic{background:#0000000d;border-color:#0003;color:inherit}
+#insieme .btn-ic svg{transform:skewX(11deg);transition:transform .22s}
+#insieme .btn-ic path{stroke-width:2.3}
+@media(hover:hover){
+ #insieme .btn:not(.ghost):hover{background:#b7051d}
+ #insieme .btn.ghost:hover{background:white}
+ #insieme .btn:hover .btn-ic svg{transform:skewX(11deg) translateX(4px)}
+}
+@media(max-width:700px){
+ #insieme .ctas{display:grid;grid-template-columns:1fr;gap:10px}
+ #insieme .btn{min-width:0;width:100%;min-height:54px;font-size:.86rem}
+}
