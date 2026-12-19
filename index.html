@@ -36,11 +36,30 @@
   <div class="quick"><a href="#carriera" data-i18n="nCareer">Percorso</a>
 <a href="#social" data-i18n="nSocial">Media &amp; Sponsor</a>
 <a href="#contatti" data-i18n="nContact">Contatti</a></div>
+  <details class="languages">
+  <summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>Italiano</span></summary>
   <div class="lang" role="group" aria-label="Lingua">
-    <button type="button" data-lang="it" aria-pressed="true">IT</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    <button type="button" lang="it" data-lang="it" aria-pressed="true">Italiano</button>
+    <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" lang="es" data-lang="es" aria-pressed="false">Español</button>
   </div>
+</details>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const picker=document.querySelector('.languages'), trigger=picker.querySelector('summary');
+  function sync(){
+    const active=picker.querySelector('[aria-pressed="true"]');
+    if(active) trigger.querySelector('span').textContent=active.textContent;
+  }
+  sync();
+  picker.addEventListener('click',e=>{
+    if(e.target.closest('button')){sync();picker.open=false;trigger.focus({preventScroll:true});}
+  });
+  document.addEventListener('click',e=>{if(!picker.contains(e.target)) picker.open=false;});
+  picker.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.open=false;trigger.focus();}});
+  picker.addEventListener('focusout',e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget)) picker.open=false;});
+});
+</script>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Apri menu"><i></i><i></i></button>
 </div></nav>
 <div class="menu" id="menu" aria-hidden="true">
